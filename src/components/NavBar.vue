@@ -10,11 +10,11 @@
                         <div class="logo-wrapper">
                             <div class="brand-main">
                                 <div class="logo-image">
-                                    <img :src="logoPath" alt="CCBE Logo" class="logo-img" />
+                                   
                                 </div>
                                 <div class="brand-text">
-                                    <h2 class="brand-title">CCBE</h2>
-                                    <small class="brand-subtext">Cambridge College of British English</small>
+                                    <h2 class="brand-title">Avatar</h2>
+                                    <small class="brand-subtext">Avatar</small>
                                 </div>
                             </div>
                         </div>
@@ -24,12 +24,8 @@
                     <div class="desktop-nav">
                         <!-- Quick Actions -->
                         <div class="quick-actions">
-                            <a href="https://classroom.google.com/" target="_blank" class="action-btn lms-btn">
-                                <span class="btn-text">LMS Portal</span>
-                            </a>
-                            <a href="https://pay.ccbe.lk/" target="_blank" class="action-btn payment-btn">                                
-                                <span class="btn-text">Make Payment</span>
-                            </a>
+
+                            
                         </div>
 
                         <!-- Main Navigation Links -->
@@ -93,7 +89,7 @@
             <div class="mobile-nav-header">
                 <div class="mobile-header-content">
                     <div class="mobile-logo">
-                        <h2 class="mobile-brand-title">CCBE</h2>
+                        <h2 class="mobile-brand-title"></h2>
                     </div>
                     <button class="mobile-close-btn" @click="closeMobileMenu">
                         <i class="material-icons">close</i>
@@ -102,15 +98,7 @@
             </div>
 
             <div class="mobile-nav-content">
-                <!-- Mobile Quick Actions -->
-                <div class="mobile-quick-actions">
-                    <a href="https://classroom.google.com/" target="_blank" class="mobile-action-btn lms-btn" @click="closeMobileMenu">
-                        <span>LMS Portal</span>
-                    </a>
-                    <a href="https://pay.ccbe.lk/" target="_blank" class="mobile-action-btn payment-btn" @click="closeMobileMenu">                        
-                        <span>Make Payment</span>
-                    </a>
-                </div>
+        
 
                 <!-- Mobile Main Navigation Links -->
                 <div class="mobile-nav-section">
@@ -150,11 +138,11 @@
                     <div class="mobile-contact-info">
                         <div class="mobile-contact-item">
                             <i class="material-icons">email</i>
-                            <span>info@ccbe.lk</span>
+                            <span>lankaroundtrip@gmail.com</span>
                         </div>
                         <div class="mobile-contact-item">
                             <i class="material-icons">phone</i>
-                            <span>071 3 999 666</span>
+                            <span>+94 77 680 9002</span>
                         </div>
                     </div>
                 </div>

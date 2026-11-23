@@ -4,7 +4,10 @@
 
 <script>
 import DestinationLayout from "./DestinationLayout.vue";
-import hero from "@/assets/carousel/Ninearch.jpg";
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+const hero = IK + "NineArch/Ninearch.jpg";
+const gallery = [IK + "NineArch/NineArch-1.jpg", IK + "NineArch/NineArch-2.jpg"];
 
 export default {
   name: "EllaPage",
@@ -16,6 +19,7 @@ export default {
         region: "Hill country",
         tagline: "Train rides, tea hills and the famous Nine Arch Bridge.",
         hero,
+        gallery,
         intro: [
           "Ella is a small, relaxed town set in a green gap in the hill country, with views that drop away towards the southern plains. It is known for its walking trails, waterfalls and the colourful trains that wind through the tea estates.",
           "Days here are easy: a morning hike, a long lunch at a cafe with a view, and an afternoon watching the train cross the Nine Arch Bridge. It is also a good place to slow down between the busier stops on your route.",

@@ -35,7 +35,7 @@
             class="ds-card"
             :class="d.size"
           >
-            <span class="ds-photo" :style="{ backgroundImage: `url(${d.src})` }"></span>
+            <span class="ds-photo" :style="{ backgroundImage: `url('${fit(d.src, 1200)}')` }"></span>
             <span class="ds-shade"></span>
             <span class="ds-num">{{ String(i + 1).padStart(2, "0") }}</span>
             <span class="ds-text">
@@ -67,12 +67,10 @@ import LankaNavBar from "../Lankanavbar.vue";
 import FooterPage from "../FooterPage.vue";
 import ArrowButton from "../ArrowButton.vue";
 
-import imgAmbuluwawa from "@/assets/carousel/Ambuluwawa.jpg";
 import imgBeach from "@/assets/carousel/Beach.jpg";
-import imgGalle from "@/assets/carousel/Gallefort.jpg";
 import imgMirissa from "@/assets/carousel/Mirissa.jpg";
-import imgNineArch from "@/assets/carousel/Ninearch.jpg";
-import imgSigiriya from "@/assets/carousel/Seegiriya.png";
+
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
 
 export default {
   name: "DestinationsPage",
@@ -81,16 +79,25 @@ export default {
     return {
       heroImg: imgBeach,
       destinations: [
-        { name: "Sigiriya", region: "Cultural Triangle", tagline: "Climb the ancient rock fortress at sunrise.", src: imgSigiriya, link: "/destinations/sigiriya", size: "is-big" },
-        { name: "Ella", region: "Hill country", tagline: "Train rides, tea hills and Nine Arch Bridge.", src: imgNineArch, link: "/destinations/ella", size: "" },
-        { name: "Kandy", region: "Central highlands", tagline: "Temple of the Tooth and misty hill views.", src: imgAmbuluwawa, link: "/destinations/kandy", size: "" },
-        { name: "Galle", region: "South coast", tagline: "Walk the old Dutch fort ramparts at sunset.", src: imgGalle, link: "/destinations/galle", size: "" },
-        { name: "Yala", region: "Southeast", tagline: "Early-morning safaris in leopard country.", src: "https://picsum.photos/seed/lk-yala/800/600", link: "/destinations/yala", size: "" },
+        { name: "Sigiriya", region: "Cultural Triangle", tagline: "Climb the ancient rock fortress at sunrise.", src: IK + "Seegiriya/Seegiriya.png", link: "/destinations/sigiriya", size: "is-big" },
+        { name: "Ella", region: "Hill country", tagline: "Train rides, tea hills and Nine Arch Bridge.", src: IK + "NineArch/Ninearch.jpg", link: "/destinations/ella", size: "" },
+        { name: "Kandy", region: "Central highlands", tagline: "Temple of the Tooth and misty hill views.", src: IK + "Kandy/Kandy.jpg", link: "/destinations/kandy", size: "" },
+        { name: "Galle", region: "South coast", tagline: "Walk the old Dutch fort ramparts at sunset.", src: IK + "Gallefort/Galle-Fort.png", link: "/destinations/galle", size: "" },
+        { name: "Yala", region: "Southeast", tagline: "Early-morning safaris in leopard country.", src: IK + "Yala/Yala.jpg", link: "/destinations/yala", size: "" },
         { name: "Mirissa", region: "South coast", tagline: "Whale watching, surf and palm-lined beaches.", src: imgMirissa, link: "/destinations/mirissa", size: "is-wide" },
-        { name: "Nuwara Eliya", region: "Tea country", tagline: "Cool air, colonial charm and rolling estates.", src: "https://picsum.photos/seed/lk-nuwara/1200/600", link: "/destinations/nuwara-eliya", size: "is-wide" },
+        { name: "Nuwara Eliya", region: "Tea country", tagline: "Cool air, colonial charm and rolling estates.", src: IK + "Galary/NuwaraEliya.jpg", link: "/destinations/nuwara-eliya", size: "is-wide" },
       ],
     };
   },
+  methods: {
+    // Asks ImageKit for a resized copy so pages load faster.
+    // Local images are returned unchanged.
+    fit(src, width) {
+      if (typeof src !== "string" || src.indexOf("https://ik.imagekit.io/") !== 0) return src;
+      return src + (src.indexOf("?") === -1 ? "?" : "&") + "tr=w-" + width + ",q-80";
+    },
+  },
+
   mounted() {
     document.title = "Destinations | Ceylon Escapes";
   },

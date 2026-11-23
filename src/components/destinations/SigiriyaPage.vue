@@ -4,7 +4,15 @@
 
 <script>
 import DestinationLayout from "./DestinationLayout.vue";
-import hero from "@/assets/carousel/Seegiriya.png";
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+const hero = IK + "Seegiriya/Seegiriya.png";
+const gallery = [
+  IK + "Seegiriya/Seegiriya-1.jpg",
+  IK + "Seegiriya/Seegiriya-2.jpg",
+  IK + "Seegiriya/Seegiriya-3.jpg",
+  IK + "Galary/Seegiriya-5.jpg",
+];
 
 export default {
   name: "SigiriyaPage",
@@ -16,6 +24,7 @@ export default {
         region: "Cultural Triangle",
         tagline: "Climb the ancient rock fortress at sunrise and look out over jungle and lakes.",
         hero,
+        gallery,
         intro: [
           "Sigiriya, often called Lion Rock, is a huge column of rock rising out of the jungle in the heart of the Cultural Triangle. In the 5th century a king built a palace on its summit, with water gardens, frescoes and a mirror wall along the way up.",
           "It is a UNESCO World Heritage Site and one of the most memorable climbs on the island. Around it you will find cave temples, quiet village lanes and wildlife parks, which makes Sigiriya a natural base for exploring the ancient cities.",

@@ -5,6 +5,11 @@
 <script>
 import DestinationLayout from "./DestinationLayout.vue";
 import hero from "@/assets/carousel/Mirissa.jpg";
+import imgBeach from "@/assets/carousel/Beach.jpg";
+
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+const gallery = [IK + "Galary/Mirissa-2.jpg", imgBeach];
 
 export default {
   name: "MirissaPage",
@@ -16,6 +21,7 @@ export default {
         region: "South coast",
         tagline: "Whale watching, surf and palm-lined beaches.",
         hero,
+        gallery,
         intro: [
           "Mirissa is a laid-back beach village on the south coast, with a curved bay, palm trees and a relaxed seaside feel. It is one of the best places on the island for whale watching, and the beaches suit swimming, surfing and lazy afternoons.",
           "Evenings are easy too, with beach cafes serving fresh seafood and a friendly, low-key atmosphere. It combines well with Galle and the other south-coast stops.",

@@ -4,7 +4,16 @@
 
 <script>
 import DestinationLayout from "./DestinationLayout.vue";
-import hero from "@/assets/carousel/Gallefort.jpg";
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+const hero = IK + "Gallefort/Galle-Fort.png";
+const gallery = [
+  IK + "Gallefort/GalleFort-1.jpg",
+  IK + "Gallefort/GalleFort-2.jpeg",
+  IK + "Gallefort/GalleFort-3.jpg",
+  IK + "Gallefort/GalleFort-4.jpg",
+  IK + "Gallefort/GalleFort-5.jpg",
+];
 
 export default {
   name: "GallePage",
@@ -16,6 +25,7 @@ export default {
         region: "South coast",
         tagline: "Walk the old Dutch fort ramparts at sunset.",
         hero,
+        gallery,
         intro: [
           "Galle Fort is a living town inside thick sea walls, first built by the Portuguese and greatly strengthened by the Dutch. Today its cobbled lanes hold boutique hotels, cafes, galleries, churches and mosques side by side.",
           "The fort is a UNESCO World Heritage Site, and the best way to enjoy it is on foot. Walk the ramparts at golden hour, then explore the beaches and jungle coves that line the coast on either side.",

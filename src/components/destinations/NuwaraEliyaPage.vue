@@ -5,9 +5,15 @@
 <script>
 import DestinationLayout from "./DestinationLayout.vue";
 
-// Placeholder photo. Add Nuwaraeliya.jpg to src/assets/carousel, import it here
-// (import hero from "@/assets/carousel/Nuwaraeliya.jpg";) and remove this line.
-const hero = "https://picsum.photos/seed/lk-nuwara/1600/900";
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+const hero = IK + "Galary/NuwaraEliya.jpg";
+const gallery = [
+  IK + "Galary/NuwaraEliya2.jpg",
+  IK + "Galary/NuwaraEliya3.jpg",
+  IK + "NineArch/Nuwara-Eliya-1.jpg",
+  IK + "NineArch/Nuwara-Eliya-2.jpg",
+];
 
 export default {
   name: "NuwaraEliyaPage",
@@ -19,6 +25,7 @@ export default {
         region: "Tea country",
         tagline: "Cool air, colonial charm and rolling estates.",
         hero,
+        gallery,
         intro: [
           "Nuwara Eliya sits high in the central hills, surrounded by tea plantations, waterfalls and cool, misty air. Its colonial-era houses, clipped gardens and golf course have earned it the nickname Little England.",
           "It is the heart of Sri Lanka's tea country, so a visit often includes a plantation tour and a fresh cup with a view. The nearby plains and cloud forests make it a good base for walks and early starts.",

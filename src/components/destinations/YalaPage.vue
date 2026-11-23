@@ -5,9 +5,16 @@
 <script>
 import DestinationLayout from "./DestinationLayout.vue";
 
-// Placeholder photo. Add Yala.jpg to src/assets/carousel, import it here
-// (import hero from "@/assets/carousel/Yala.jpg";) and remove this line.
-const hero = "https://picsum.photos/seed/lk-yala/1600/900";
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+const hero = IK + "Yala/Yala.jpg";
+const gallery = [
+  IK + "Yala/Yala-1.jpg",
+  IK + "Yala/Yala-2.jpg",
+  IK + "Yala/Yala-3.jpg",
+  IK + "Yala/Yala-5.jpg",
+  IK + "Yala/Yala-6.jpg",
+];
 
 export default {
   name: "YalaPage",
@@ -19,6 +26,7 @@ export default {
         region: "Southeast",
         tagline: "Early-morning safaris in leopard country.",
         hero,
+        gallery,
         intro: [
           "Yala National Park is one of the best-known wildlife areas in Sri Lanka, a mix of scrub, lagoons, rocky outcrops and open plains near the southeast coast. It is especially famous for leopards, which can often be spotted on a good morning drive.",
           "Besides leopards, you may see elephants, sloth bears, crocodiles, water buffalo, deer and a huge variety of birds. A jeep safari at dawn is the classic way to experience it.",

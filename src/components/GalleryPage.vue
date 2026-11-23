@@ -96,7 +96,7 @@
                   :aria-label="i >= row.count ? null : (item.type === 'video' ? 'Play film: ' : 'View photo: ') + item.title"
                   @click="openMarqueeItem(item)"
                 >
-                  <img :src="item.src" :alt="i >= row.count ? '' : item.title" loading="lazy" class="gl-mq-img" />
+                  <img :src="fit(item.src, 520)" :alt="i >= row.count ? '' : item.title" loading="lazy" class="gl-mq-img" />
 
                   <span v-if="item.type === 'video'" class="gl-mq-tag">Film</span>
                   <span v-if="item.type === 'video'" class="gl-mq-play" aria-hidden="true">
@@ -155,7 +155,7 @@
                 :aria-label="'View photo: ' + item.title"
                 @click="openLightbox(item, group.items)"
               >
-                <img :src="item.src" :alt="item.title" class="gl-tile-img" loading="lazy" />
+                <img :src="fit(item.src, 900)" :alt="item.title" class="gl-tile-img" loading="lazy" />
                 <span class="gl-tile-overlay">
                   <span class="gl-tile-title">{{ item.title }}</span>
                   <i class="material-icons" aria-hidden="true">zoom_in</i>
@@ -170,7 +170,7 @@
                   :aria-label="'View photo: ' + group.items[2].title"
                   @click="openLightbox(group.items[2], group.items)"
                 >
-                  <img :src="group.items[2].src" :alt="group.items[2].title" class="gl-tile-img" loading="lazy" />
+                  <img :src="fit(group.items[2].src, 900)" :alt="group.items[2].title" class="gl-tile-img" loading="lazy" />
                   <span class="gl-tile-overlay">
                     <span class="gl-tile-title">{{ group.items[2].title }}</span>
                     <i class="material-icons" aria-hidden="true">zoom_in</i>
@@ -184,7 +184,7 @@
                   :aria-label="'See all ' + group.items.length + ' photos from ' + group.groupLabel"
                   @click="openGroupModal(group)"
                 >
-                  <img :src="group.items[2].src" alt="" class="gl-tile-img" loading="lazy" />
+                  <img :src="fit(group.items[2].src, 900)" alt="" class="gl-tile-img" loading="lazy" />
                   <span class="gl-more">
                     <span class="gl-more-count">+{{ group.items.length - 2 }}</span>
                     <span class="gl-more-label">more photos</span>
@@ -297,7 +297,7 @@
               :aria-label="'View photo ' + (idx + 1) + ': ' + item.title"
               @click="openLightboxFromModal(item, groupModal.items)"
             >
-              <img :src="item.src" :alt="item.title" loading="lazy" />
+              <img :src="fit(item.src, 600)" :alt="item.title" loading="lazy" />
               <span class="gl-modal-card-num">{{ idx + 1 }}</span>
             </button>
           </div>
@@ -318,7 +318,7 @@
 
           <div class="gl-lb-image-wrap">
             <transition name="gl-lb-slide" mode="out-in">
-              <img :key="lightboxItem.id" :src="lightboxItem.src" :alt="lightboxItem.title" class="gl-lb-image" />
+              <img :key="lightboxItem.id" :src="fit(lightboxItem.src, 1600)" :alt="lightboxItem.title" class="gl-lb-image" />
             </transition>
           </div>
 
@@ -346,15 +346,32 @@ import LankaNavBar from "./Lankanavbar.vue";
 import FooterPage from "./FooterPage.vue";
 import ArrowButton from "./ArrowButton.vue";
 
-// Local images (src/assets/carousel). Check the file names match your folder.
-import imgSigiriya from "@/assets/carousel/Seegiriya.png";
-import imgKandy from "@/assets/carousel/Kandy.jpg";
-import imgNineArch from "@/assets/carousel/Ninearch.jpg";
-import imgYala from "@/assets/carousel/Yala.jpg";
-import imgGalle from "@/assets/carousel/Gallefort.jpg";
+// Two photos still come from the local carousel folder (src/assets/carousel).
+// Everything else is loaded from ImageKit below.
 import imgMirissa from "@/assets/carousel/Mirissa.jpg";
 import imgBeach from "@/assets/carousel/Beach.jpg";
-import imgAmbuluwawa from "@/assets/carousel/Ambuluwawa.jpg";
+
+// ── ImageKit helpers ───────────────────────────────────────────────
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+/*
+  Builds the photo list for one group.
+  - A string is an ImageKit path after the base URL, e.g. "Kandy/Kandy-2.jpg"
+  - An object { src, title } is used as it is (for local imports or custom captions)
+  Photo 1 gets the plain title; the rest get "title · 2", "title · 3" and so on.
+  Change any caption by passing { src: "...", title: "My caption" } instead of a string.
+*/
+const build = (idBase, category, title, files, year = "2026") =>
+  files.map((f, i) => {
+    const file = typeof f === "string" ? { src: IK + f } : f;
+    return {
+      id: idBase + i + 1,
+      src: file.src,
+      title: file.title || (i === 0 ? title : title + " · " + (i + 1)),
+      category,
+      year,
+    };
+  });
 
 export default {
   name: "GalleryPage",
@@ -388,32 +405,141 @@ export default {
 
       // ── Photo groups ─────────────────────────────
       // One group per trip, place or theme. `categoryLabel` creates the filter buttons.
-      // Add more photos by adding more items; with 4 or more, the card shows "+N more photos".
-      // Photos below are placeholders from your carousel folder. Replace with your own.
+      // With 4 or more photos the card shows "+N more photos" and opens them all in a modal.
       groups: [
         {
-          groupKey: "sigiriya-kandy",
-          groupLabel: "Sigiriya and Kandy",
+          groupKey: "sigiriya",
+          groupLabel: "Sigiriya Rock Fortress",
+          categoryKey: "culture",
+          categoryLabel: "Culture & Heritage",
+          year: "2026",
+          icon: "landscape",
+          items: build(1000, "Culture & Heritage", "Sigiriya Rock Fortress", [
+            "Seegiriya/Seegiriya.png",
+            "Seegiriya/Seegiriya-1.jpg",
+            "Seegiriya/Seegiriya-2.jpg",
+            "Seegiriya/Seegiriya-3.jpg",
+            "Galary/Seegiriya-5.jpg",
+          ]),
+        },
+        {
+          groupKey: "kandy",
+          groupLabel: "Kandy",
           categoryKey: "culture",
           categoryLabel: "Culture & Heritage",
           year: "2026",
           icon: "temple_buddhist",
-          items: [
-            { id: 1001, src: imgSigiriya, title: "Sigiriya Rock Fortress", category: "Culture & Heritage", year: "2026" },
-            { id: 1002, src: imgKandy, title: "Temple of the Sacred Tooth Relic, Kandy", category: "Culture & Heritage", year: "2026" },
-          ],
+          items: build(1100, "Culture & Heritage", "Temple of the Sacred Tooth Relic, Kandy", [
+            "Kandy/Kandy.jpg",
+            "Kandy/Kandy-1.jpg",
+            "Kandy/Kandy-2.jpg",
+            "Kandy/Kandy-3.jpg",
+            "Kandy/Kandy-4.jpg",
+            "Kandy/Kandy-5.jpg",
+          ]),
         },
         {
-          groupKey: "hill-country",
-          groupLabel: "Ella and the hill country",
+          groupKey: "ancient-cities",
+          groupLabel: "Anuradhapura and Polonnaruwa",
+          categoryKey: "culture",
+          categoryLabel: "Culture & Heritage",
+          year: "2026",
+          icon: "account_balance",
+          items: build(1200, "Culture & Heritage", "Ancient city ruins", [
+            "AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-1.png",
+            "AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-2.png",
+            "AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-3.png",
+            "AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-4.jpg",
+          ]),
+        },
+        {
+          groupKey: "dambulla",
+          groupLabel: "Dambulla Cave Temple",
+          categoryKey: "culture",
+          categoryLabel: "Culture & Heritage",
+          year: "2026",
+          icon: "temple_buddhist",
+          items: build(1300, "Culture & Heritage", "Dambulla Cave Temple", [
+            "Galary/Dabulla1",
+            "Galary/Dabulla2",
+            "Galary/Dabulla3",
+            "Galary/Dabulla4",
+            "Galary/Dabulla6",
+            "Galary/Dabulla7",
+            "Galary/Dabulla8",
+          ]),
+        },
+        {
+          groupKey: "mihintale",
+          groupLabel: "Mihintale",
+          categoryKey: "sacred",
+          categoryLabel: "Sacred Places",
+          year: "2026",
+          icon: "self_improvement",
+          items: build(1400, "Sacred Places", "Mihintale", [
+            "Galary/Mihintale/WhatsApp%20Image%202026-11-20%20at%2010.20.53%20PM.jpeg",
+            "Galary/Mihintale/WhatsApp%20Image%202026-11-20%20at%2010.20.58%20PM.jpeg",
+          ]),
+        },
+        {
+          groupKey: "kataragama",
+          groupLabel: "Kataragama and Kiri Vehera",
+          categoryKey: "sacred",
+          categoryLabel: "Sacred Places",
+          year: "2026",
+          icon: "self_improvement",
+          items: build(1500, "Sacred Places", "Kiri Vehera, Kataragama", [
+            "Galary/Kataragama/Kiriwehera1",
+            "Galary/Kataragama/Kiriwehera2",
+            "Galary/Kataragama/Kiriwehera3",
+            "Galary/Kataragama/WhatsApp%20Image%202026-11-20%20at%2010.27.15%20PM.jpeg",
+            "Galary/Kataragama/WhatsApp%20Image%202026-11-20%20at%2010.27.16%20PM.jpeg",
+          ]),
+        },
+        {
+          groupKey: "sri-pada",
+          groupLabel: "Sri Pada (Adam's Peak)",
+          categoryKey: "sacred",
+          categoryLabel: "Sacred Places",
+          year: "2026",
+          icon: "filter_hdr",
+          items: build(1600, "Sacred Places", "Sri Pada (Adam's Peak)", [
+            "Galary/Sireepadaya/Sireepadaya1",
+            "Galary/Sireepadaya/Sireepadaya2",
+            "Galary/Sireepadaya/Sireepadaya3",
+            "Galary/Sireepadaya/Sireepadaya4",
+            "Galary/Sireepadaya/Sireepadaya5",
+            "Galary/Sireepadaya/Sireepadaya6",
+          ]),
+        },
+        {
+          groupKey: "ella",
+          groupLabel: "Ella and Ambuluwawa",
           categoryKey: "hills",
           categoryLabel: "Hill Country",
           year: "2026",
           icon: "train",
-          items: [
-            { id: 2001, src: imgNineArch, title: "Blue train on the Nine Arch Bridge, Ella", category: "Hill Country", year: "2026" },
-            { id: 2002, src: imgAmbuluwawa, title: "Ambuluwawa tower above the hills", category: "Hill Country", year: "2026" },
-          ],
+          items: build(2000, "Hill Country", "Blue train on the Nine Arch Bridge, Ella", [
+            "NineArch/Ninearch.jpg",
+            "NineArch/NineArch-1.jpg",
+            "NineArch/NineArch-2.jpg",
+            { src: IK + "NineArch/Ambuluwawa.jpg", title: "Ambuluwawa tower above the hills" },
+          ]),
+        },
+        {
+          groupKey: "nuwara-eliya",
+          groupLabel: "Nuwara Eliya",
+          categoryKey: "hills",
+          categoryLabel: "Hill Country",
+          year: "2026",
+          icon: "terrain",
+          items: build(2100, "Hill Country", "Nuwara Eliya tea country", [
+            "NineArch/Nuwara-Eliya-1.jpg",
+            "NineArch/Nuwara-Eliya-2.jpg",
+            "Galary/NuwaraEliya.jpg",
+            "Galary/NuwaraEliya2.jpg",
+            "Galary/NuwaraEliya3.jpg",
+          ]),
         },
         {
           groupKey: "yala-safari",
@@ -422,22 +548,52 @@ export default {
           categoryLabel: "Wildlife",
           year: "2026",
           icon: "pets",
-          items: [
-            { id: 3001, src: imgYala, title: "Leopard country in Yala National Park", category: "Wildlife", year: "2026" },
-          ],
+          items: build(3000, "Wildlife", "Leopard country in Yala National Park", [
+            "Yala/Yala.jpg",
+            "Yala/Yala-1.jpg",
+            "Yala/Yala-2.jpg",
+            "Yala/Yala-3.jpg",
+            "Yala/Yala-5.jpg",
+            "Yala/Yala-6.jpg",
+          ]),
+        },
+        {
+          groupKey: "galle-fort",
+          groupLabel: "Galle Fort",
+          categoryKey: "coast",
+          categoryLabel: "Beach & Coast",
+          year: "2026",
+          icon: "castle",
+          items: build(4000, "Beach & Coast", "Galle Fort", [
+            "Gallefort/Galle-Fort.png",
+            "Gallefort/GalleFort-1.jpg",
+            "Gallefort/GalleFort-2.jpeg",
+            "Gallefort/GalleFort-3.jpg",
+            "Gallefort/GalleFort-4.jpg",
+            "Gallefort/GalleFort-5.jpg",
+          ]),
         },
         {
           groupKey: "south-coast",
-          groupLabel: "Galle and the south coast",
+          groupLabel: "Mirissa and the south coast",
           categoryKey: "coast",
           categoryLabel: "Beach & Coast",
           year: "2026",
           icon: "beach_access",
-          items: [
-            { id: 4001, src: imgGalle, title: "Galle Fort lighthouse by the sea", category: "Beach & Coast", year: "2026" },
-            { id: 4002, src: imgMirissa, title: "Mirissa beach", category: "Beach & Coast", year: "2026" },
-            { id: 4003, src: imgBeach, title: "Palm-lined bay on the south coast", category: "Beach & Coast", year: "2026" },
-          ],
+          items: build(4100, "Beach & Coast", "Mirissa beach", [
+            "Galary/Mirissa-2.jpg",
+            { src: imgMirissa, title: "Mirissa beach at golden hour" },
+            { src: imgBeach, title: "Palm-lined bay on the south coast" },
+          ]),
+        },
+        {
+          groupKey: "colombo",
+          groupLabel: "Colombo",
+          categoryKey: "city",
+          categoryLabel: "City Life",
+          year: "2026",
+          icon: "location_city",
+          items: build(5000, "City Life", "Colombo", ["Galary/Colombo.jpeg"]),
         },
       ],
     };
@@ -460,11 +616,11 @@ export default {
       return this.groups.filter((g) => g.categoryKey === this.activeCategory);
     },
 
-    // Photos used by the marquee: the first 4 of every group.
+    // Photos used by the marquee: the first 3 of every group.
     featuredPhotos() {
       const out = [];
       this.groups.forEach((g) => {
-        g.items.slice(0, 4).forEach((item) => out.push(item));
+        g.items.slice(0, 3).forEach((item) => out.push(item));
       });
       return out;
     },
@@ -523,6 +679,15 @@ export default {
   },
 
   methods: {
+    // Asks ImageKit for a resized copy so the page loads faster.
+    // Local images and YouTube thumbnails are returned unchanged.
+    // To turn resizing off, make this return `src` straight away.
+    fit(src, width) {
+      if (typeof src !== "string" || src.indexOf("https://ik.imagekit.io/") !== 0) return src;
+      const sep = src.indexOf("?") === -1 ? "?" : "&";
+      return src + sep + "tr=w-" + width + ",q-80";
+    },
+
     setMainSection(section) {
       this.mainSection = section;
       this.closeLightbox();

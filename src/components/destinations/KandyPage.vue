@@ -4,7 +4,17 @@
 
 <script>
 import DestinationLayout from "./DestinationLayout.vue";
-import hero from "@/assets/carousel/Ambuluwawa.jpg";
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
+
+const hero = IK + "Kandy/Kandy.jpg";
+const gallery = [
+  IK + "Kandy/Kandy-1.jpg",
+  IK + "Kandy/Kandy-2.jpg",
+  IK + "Kandy/Kandy-3.jpg",
+  IK + "Kandy/Kandy-4.jpg",
+  IK + "Kandy/Kandy-5.jpg",
+  IK + "NineArch/Ambuluwawa.jpg",
+];
 
 export default {
   name: "KandyPage",
@@ -16,6 +26,7 @@ export default {
         region: "Central highlands",
         tagline: "Temple of the Tooth, a peaceful lake and misty mountain views.",
         hero,
+        gallery,
         intro: [
           "Kandy is the hill capital of Sri Lanka and the last royal city of the Sinhalese kings. It sits around a calm lake, ringed by green hills, and is the spiritual centre of Buddhism on the island.",
           "The city is also a gateway to the tea country, with botanical gardens, craft villages and dance performances close by. It makes an easy first stop on a journey from the coast up into the highlands.",

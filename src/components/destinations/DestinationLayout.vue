@@ -4,7 +4,7 @@
   <main class="dp">
     <!-- ================= HERO ================= -->
     <section class="dp-hero" :aria-label="`${name} introduction`">
-      <span class="dp-hero-bg" :style="{ backgroundImage: `url(${hero})` }" aria-hidden="true"></span>
+      <span class="dp-hero-bg" :style="{ backgroundImage: `url('${heroUrl}')` }" aria-hidden="true"></span>
       <span class="dp-hero-shade" aria-hidden="true"></span>
 
       <div class="dp-wrap dp-hero-inner">
@@ -94,6 +94,22 @@
       </div>
     </section>
 
+    <!-- ================= PHOTOS ================= -->
+    <section v-if="gallery.length" class="dp-section dp-mist" aria-labelledby="photos-heading">
+      <div class="dp-wrap">
+        <div class="dp-head">
+          <p class="dp-eyebrow">Photos</p>
+          <h2 id="photos-heading" class="dp-h2">{{ name }} in pictures</h2>
+        </div>
+
+        <div class="dp-gal">
+          <figure v-for="(g, i) in gallery" :key="g + i" class="dp-gal-item">
+            <img :src="fit(g, 900)" :alt="`${name} photo ${i + 1}`" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= ITINERARY ================= -->
     <section class="dp-section" aria-labelledby="plan-heading">
       <div class="dp-wrap dp-plan">
@@ -144,7 +160,7 @@
 
         <div class="dp-more-grid">
           <a v-for="d in otherDestinations" :key="d.name" :href="d.link" class="dp-more">
-            <span class="dp-more-photo" :style="{ backgroundImage: `url(${d.src})` }"></span>
+            <span class="dp-more-photo" :style="{ backgroundImage: `url('${fit(d.src, 800)}')` }"></span>
             <span class="dp-more-shade"></span>
             <span class="dp-more-text">
               <span class="dp-more-region">{{ d.region }}</span>
@@ -157,7 +173,7 @@
 
     <!-- ================= CTA ================= -->
     <section class="dp-cta" aria-labelledby="cta-heading">
-      <span class="dp-cta-bg" :style="{ backgroundImage: `url(${hero})` }" aria-hidden="true"></span>
+      <span class="dp-cta-bg" :style="{ backgroundImage: `url('${heroUrl}')` }" aria-hidden="true"></span>
       <div class="dp-wrap dp-cta-inner">
         <h2 id="cta-heading" class="dp-cta-title">Ready to see {{ name }}? We will plan the rest.</h2>
         <div class="dp-cta-actions">
@@ -177,11 +193,9 @@ import LankaNavBar from "../Lankanavbar.vue";
 import FooterPage from "../FooterPage.vue";
 import ArrowButton from "../ArrowButton.vue";
 
-import imgAmbuluwawa from "@/assets/carousel/Ambuluwawa.jpg";
-import imgGalle from "@/assets/carousel/Gallefort.jpg";
 import imgMirissa from "@/assets/carousel/Mirissa.jpg";
-import imgNineArch from "@/assets/carousel/Ninearch.jpg";
-import imgSigiriya from "@/assets/carousel/Seegiriya.png";
+
+const IK = "https://ik.imagekit.io/mg2l86pyn/";
 
 export default {
   name: "DestinationLayout",
@@ -192,6 +206,7 @@ export default {
     region: { type: String, default: "" },
     tagline: { type: String, default: "" },
     hero: { type: String, required: true },
+    gallery: { type: Array, default: () => [] },
     intro: { type: Array, default: () => [] },
     facts: { type: Array, default: () => [] },
     highlights: { type: Array, default: () => [] },
@@ -209,13 +224,13 @@ export default {
 
       // Used by the "More places" strip (the current page is filtered out)
       allDestinations: [
-        { name: "Sigiriya", region: "Cultural Triangle", link: "/destinations/sigiriya", src: imgSigiriya },
-        { name: "Ella", region: "Hill country", link: "/destinations/ella", src: imgNineArch },
-        { name: "Kandy", region: "Central highlands", link: "/destinations/kandy", src: imgAmbuluwawa },
-        { name: "Galle", region: "South coast", link: "/destinations/galle", src: imgGalle },
-        { name: "Yala", region: "Southeast", link: "/destinations/yala", src: "https://picsum.photos/seed/lk-yala/800/600" },
+        { name: "Sigiriya", region: "Cultural Triangle", link: "/destinations/sigiriya", src: IK + "Seegiriya/Seegiriya.png" },
+        { name: "Ella", region: "Hill country", link: "/destinations/ella", src: IK + "NineArch/Ninearch.jpg" },
+        { name: "Kandy", region: "Central highlands", link: "/destinations/kandy", src: IK + "Kandy/Kandy.jpg" },
+        { name: "Galle", region: "South coast", link: "/destinations/galle", src: IK + "Gallefort/Galle-Fort.png" },
+        { name: "Yala", region: "Southeast", link: "/destinations/yala", src: IK + "Yala/Yala.jpg" },
         { name: "Mirissa", region: "South coast", link: "/destinations/mirissa", src: imgMirissa },
-        { name: "Nuwara Eliya", region: "Tea country", link: "/destinations/nuwara-eliya", src: "https://picsum.photos/seed/lk-nuwara/800/600" },
+        { name: "Nuwara Eliya", region: "Tea country", link: "/destinations/nuwara-eliya", src: IK + "Galary/NuwaraEliya.jpg" },
       ],
     };
   },
@@ -223,6 +238,18 @@ export default {
   computed: {
     otherDestinations() {
       return this.allDestinations.filter((d) => d.name !== this.name);
+    },
+    heroUrl() {
+      return this.fit(this.hero, 1920);
+    },
+  },
+
+  methods: {
+    // Asks ImageKit for a resized copy so pages load faster.
+    // Local images are returned unchanged.
+    fit(src, width) {
+      if (typeof src !== "string" || src.indexOf("https://ik.imagekit.io/") !== 0) return src;
+      return src + (src.indexOf("?") === -1 ? "?" : "&") + "tr=w-" + width + ",q-80";
     },
   },
 
@@ -582,6 +609,36 @@ export default {
   color: var(--muted);
 }
 
+/* ===== PHOTOS ===== */
+.dp-mist {
+  background: #eaf3fc;
+}
+.dp-gal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+.dp-gal-item {
+  flex: 0 0 calc((100% - 32px) / 3);
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  overflow: hidden;
+  background: #d9e6f5;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.dp-gal-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.dp-gal-item:hover img {
+  transform: scale(1.06);
+}
+
 /* ===== ITINERARY ===== */
 .dp-plan {
   display: grid;
@@ -888,7 +945,23 @@ export default {
     grid-auto-rows: 190px;
   }
 }
+@media (max-width: 768px) {
+  .dp-gal-item {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+}
+@media (max-width: 560px) {
+  .dp-gal-item {
+    flex: 0 0 100%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .dp-gal-item img {
+    transition: none;
+  }
+  .dp-gal-item:hover img {
+    transform: none;
+  }
   .dp-hl,
   .dp-more,
   .dp-more-photo,
