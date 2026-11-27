@@ -296,6 +296,15 @@ const photos = {
     `${CDN}/NineArch/Nuwara-Eliya-1.jpg`,
     `${CDN}/NineArch/Nuwara-Eliya-2.jpg`,
   ],
+  // Extra photos from the Galary folder, used so no two tour cards show the same main picture
+  gallery: {
+    colombo: `${CDN}/Galary/Colombo.jpeg`,
+    mirissa: `${CDN}/Galary/Mirissa-2.jpg`,
+    nuwaraEliya: `${CDN}/Galary/NuwaraEliya.jpg`,
+    nuwaraEliya2: `${CDN}/Galary/NuwaraEliya2.jpg`,
+    nuwaraEliya3: `${CDN}/Galary/NuwaraEliya3.jpg`,
+    sigiriya: `${CDN}/Galary/Seegiriya-5.jpg`,
+  },
 };
 
 export default {
@@ -339,6 +348,7 @@ export default {
       // Placeholder tours: adjust days, routes, text and highlights to your real packages.
       // `slug` must be unique. `category` must match one of the filter names shown on the page.
       // `shots` are the thumbnails on the card (the first one should match `src`).
+      // Each tour now has its own main picture (`src`), so no two cards look the same.
       tours: [
         {
           slug: "ancient-cities-and-kandy",
@@ -389,6 +399,7 @@ export default {
           alt: "Beach at Mirissa",
         },
         {
+          // FIXED: was using imgMirissa (same as the whale watching card)
           slug: "beach-days-south-coast",
           days: 5,
           category: "Beach & Coast",
@@ -396,8 +407,8 @@ export default {
           route: "Galle, Mirissa",
           text: "Unhurried days by the sea, with Galle Fort in the cool of the afternoon and nothing booked in the middle.",
           highlights: ["Beachfront stay", "Snorkelling or surf lesson", "Fort town evenings"],
-          src: imgMirissa,
-          shots: [imgMirissa, photos.galle[4], photos.galle[5]],
+          src: photos.gallery.mirissa,
+          shots: [photos.gallery.mirissa, photos.galle[4], photos.galle[5]],
           alt: "Palm-lined beach in Mirissa",
         },
         {
@@ -413,6 +424,7 @@ export default {
           alt: "Ambuluwawa tower above green hills",
         },
         {
+          // FIXED: was using imgBeach (same as the south coast and wildlife card)
           slug: "honeymoon-island-escape",
           days: 8,
           category: "Honeymoon",
@@ -420,9 +432,9 @@ export default {
           route: "Sigiriya, Ella, Galle, Mirissa",
           text: "Boutique stays, quiet mornings and a few well-chosen experiences, ending with days by the sea.",
           highlights: ["Boutique hotels", "Sunset on the Galle ramparts", "Private transfers"],
-          src: imgBeach,
-          shots: [imgBeach, photos.sigiriya[2], photos.ella[1], photos.galle[0]],
-          alt: "Quiet beach at sunset",
+          src: photos.gallery.nuwaraEliya2,
+          shots: [photos.gallery.nuwaraEliya2, photos.sigiriya[2], photos.gallery.nuwaraEliya3, photos.gallery.sigiriya],
+          alt: "Misty hill country scenery",
         },
         {
           slug: "island-highlights",
@@ -437,6 +449,7 @@ export default {
           alt: "Galle Fort lighthouse by the sea",
         },
         {
+          // FIXED: was using imgAmbuluwawa (same as the adventure in the hills card)
           slug: "grand-island-circuit",
           days: 14,
           category: "Adventure",
@@ -444,9 +457,9 @@ export default {
           route: "Negombo, Sigiriya, Kandy, Nuwara Eliya, Ella, Yala, Mirissa, Galle",
           text: "Two weeks with room to breathe: the cultural north, the hills, the wildlife parks and a long finish on the coast.",
           highlights: ["Time at every stop", "Rest days built in", "Fully tailored route"],
-          src: imgAmbuluwawa,
-          shots: [imgAmbuluwawa, photos.ancient[1], photos.yala[3], photos.ella[0]],
-          alt: "Green hills near Kandy",
+          src: photos.gallery.colombo,
+          shots: [photos.gallery.colombo, photos.ancient[1], photos.yala[3], photos.ella[0]],
+          alt: "Sri Lanka island journey",
         },
       ],
 
