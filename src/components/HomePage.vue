@@ -83,7 +83,7 @@
         <div class="lk-head">
           <p class="lk-eyebrow">Destinations</p>
           <h2 id="dest-heading" class="lk-h2">Places people come back for</h2>
-          <p class="lk-sub">Start with these seven, then ask us about the quiet corners in between.</p>
+          <p class="lk-sub">Start with these nine, then ask us about the quiet corners in between.</p>
         </div>
 
         <div class="lk-dest-grid">
@@ -113,7 +113,7 @@
       <div class="lk-wrap">
         <div class="lk-head">
           <p class="lk-eyebrow">Our Destinations</p>
-          <h2 id="map-heading" class="lk-h2">Nine stops across the island</h2>
+          <h2 id="map-heading" class="lk-h2">Ten stops across the island</h2>
           <p class="lk-sub">
             From the capital to the ancient cities, the hills and the coast. Hover or tap a
             place on the map to see what waits there.
@@ -128,7 +128,7 @@
                 class="lk-map-svg"
                 viewBox="0 0 400 590"
                 role="img"
-                aria-label="Map of Sri Lanka showing our nine destinations"
+                aria-label="Map of Sri Lanka showing our ten destinations"
               >
                 <defs>
                   <path id="lk-island-shape" :d="islandPath" />
@@ -516,6 +516,20 @@ const photos = {
     `${CDN}/NineArch/Nuwara-Eliya-1.jpg`,
     `${CDN}/NineArch/Nuwara-Eliya-2.jpg`,
   ],
+  // East coast photos (these sit at the root of the ImageKit folder)
+  trincomalee: [
+    `${CDN}/Trincomalee-01.jpg`,
+    `${CDN}/Trincomalee-01-Dolpin_Whale.jpg`,
+    `${CDN}/Trincomalee-01-Kovil.jpg`,
+    `${CDN}/Trincomalee-05.jpg`,
+    `${CDN}/TRINCOMALEETrincomalee-03.jpg`,
+  ],
+  arugambay: [
+    `${CDN}/Arugambay-01.jpg`,
+    `${CDN}/Arugambay-02-Surfing.jpg`,
+    `${CDN}/Arugambay-03.jpg`,
+    `${CDN}/Arugambay-05.jpeg`,
+  ],
 };
 
 export default {
@@ -659,7 +673,8 @@ export default {
           region: "Hill country",
           lat: 6.87,
           lng: 81.05,
-          side: "r",
+          // label on the left so it does not run into the Arugam Bay pin on the east coast
+          side: "l",
           photo: photos.ella[0],
           text: "Scenic train rides, tea hills, waterfalls and the famous Nine Arch Bridge.",
           tags: ["Train ride", "Hiking", "Tea hills"],
@@ -704,8 +719,20 @@ export default {
           lat: 8.57,
           lng: 81.23,
           side: "r",
+          photo: photos.trincomalee[0],
           text: "A deep natural harbour with calm blue beaches, snorkelling at Pigeon Island and the Koneswaram temple.",
           tags: ["Beaches", "Snorkelling", "Temple"],
+        },
+        {
+          name: "Arugam Bay",
+          mapLabel: "Arugam Bay",
+          region: "East coast",
+          lat: 6.84,
+          lng: 81.83,
+          side: "l",
+          photo: photos.arugambay[0],
+          text: "A laid-back surf town on the east coast, with long point breaks, lagoon sunsets and easy days by the sea.",
+          tags: ["Surfing", "Beaches", "Lagoons"],
         },
       ],
 
@@ -775,6 +802,22 @@ export default {
           tagline: "Cool air, colonial charm and rolling estates.",
           src: photos.nuwaraEliya[0],
           link: "#nuwara-eliya",
+          size: "is-wide",
+        },
+        {
+          name: "Trincomalee",
+          region: "East coast",
+          tagline: "Blue bays, Pigeon Island snorkelling and an ancient temple.",
+          src: photos.trincomalee[0],
+          link: "/destinations/trincomalee",
+          size: "is-wide",
+        },
+        {
+          name: "Arugam Bay",
+          region: "East coast",
+          tagline: "Surf the point breaks and watch the lagoon sunset.",
+          src: photos.arugambay[0],
+          link: "/destinations/arugam-bay",
           size: "is-wide",
         },
       ],

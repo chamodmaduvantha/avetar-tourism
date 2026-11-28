@@ -540,6 +540,8 @@ export default {
                         { text: 'Yala', desc: 'Leopard country safaris', icon: 'pets', link: '/destinations/yala' },
                         { text: 'Mirissa', desc: 'Whale watching, surf and beaches', icon: 'beach_access', link: '/destinations/mirissa' },
                         { text: 'Nuwara Eliya', desc: 'Tea country and colonial charm', icon: 'terrain', link: '/destinations/nuwara-eliya' },
+                        { text: 'Trincomalee', desc: 'Blue bays, snorkelling and temples', icon: 'directions_boat', link: '/destinations/trincomalee' },
+                        { text: 'Arugam Bay', desc: 'Surf breaks and lagoon sunsets', icon: 'waves', link: '/destinations/arugam-bay' },
                         { text: 'All destinations', desc: 'See every place we cover', icon: 'explore', link: '/destinations' },
                     ],
                 },
@@ -1082,8 +1084,8 @@ a.lk-topbar__item:hover { color: var(--gold); }
 .lk-drawer__link .is-flipped { transform: rotate(180deg); }
 
 .lk-drawer__sub { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
-/* raised from 320px so all 8 Destinations rows fit */
-.lk-drawer__sub.is-open { max-height: 480px; }
+/* raised so all 10 Destinations rows fit */
+.lk-drawer__sub.is-open { max-height: 580px; }
 .lk-drawer__sub a {
     display: flex; align-items: center; gap: 12px;
     padding: 12px 8px 12px 14px;

@@ -15,7 +15,7 @@
         <p class="ds-eyebrow">Where we go</p>
         <h1 id="ds-title" class="ds-h1">Places people come back for</h1>
         <p class="ds-sub">
-          Seven favourites across the island. Open any of them for highlights, the best time to go
+          Nine favourites across the island. Open any of them for highlights, the best time to go
           and a sample day.
         </p>
       </div>
@@ -86,6 +86,8 @@ export default {
         { name: "Yala", region: "Southeast", tagline: "Early-morning safaris in leopard country.", src: IK + "Yala/Yala.jpg", link: "/destinations/yala", size: "" },
         { name: "Mirissa", region: "South coast", tagline: "Whale watching, surf and palm-lined beaches.", src: imgMirissa, link: "/destinations/mirissa", size: "is-wide" },
         { name: "Nuwara Eliya", region: "Tea country", tagline: "Cool air, colonial charm and rolling estates.", src: IK + "Galary/NuwaraEliya.jpg", link: "/destinations/nuwara-eliya", size: "is-wide" },
+        { name: "Trincomalee", region: "East coast", tagline: "Blue bays, Pigeon Island snorkelling and an ancient temple.", src: IK + "Trincomalee-01.jpg", link: "/destinations/trincomalee", size: "is-wide" },
+        { name: "Arugam Bay", region: "East coast", tagline: "Surf the point breaks and watch the lagoon sunset.", src: IK + "Arugambay-01.jpg", link: "/destinations/arugam-bay", size: "is-wide" },
       ],
     };
   },

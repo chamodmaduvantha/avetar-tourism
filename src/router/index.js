@@ -20,6 +20,8 @@ const GallePage         = () => import(/* webpackChunkName: "destinations" */ '.
 const YalaPage          = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/YalaPage.vue')
 const MirissaPage       = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/MirissaPage.vue')
 const NuwaraEliyaPage   = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/NuwaraEliyaPage.vue')
+const TrincomaleePage   = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/TrincomaleePage.vue')
+const ArugamBayPage     = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/ArugamBayPage.vue')
 
 // ─────────────────────────────────────────────────────────────────────────
 const BASE_URL = ''
@@ -154,6 +156,22 @@ const routes = [
       title: 'Nuwara Eliya | Avatar Tours',
       description: 'Cool air, colonial charm and rolling tea estates. Explore Nuwara Eliya with highlights, best time to visit and a sample day.',
       canonical: `${BASE_URL}/destinations/nuwara-eliya`
+    }
+  },
+  {
+    path: '/destinations/trincomalee', name: 'TrincomaleePage', component: TrincomaleePage,
+    meta: {
+      title: 'Trincomalee | Avatar Tours',
+      description: 'Calm blue bays, snorkelling at Pigeon Island and the Koneswaram temple. Plan a Trincomalee trip with highlights, best time to go and a sample day.',
+      canonical: `${BASE_URL}/destinations/trincomalee`
+    }
+  },
+  {
+    path: '/destinations/arugam-bay', name: 'ArugamBayPage', component: ArugamBayPage,
+    meta: {
+      title: 'Arugam Bay | Avatar Tours',
+      description: 'Surf the point breaks and watch the lagoon sunset in Arugam Bay. Highlights, best time to go and travel tips for Sri Lanka\'s east coast.',
+      canonical: `${BASE_URL}/destinations/arugam-bay`
     }
   },
 ]
