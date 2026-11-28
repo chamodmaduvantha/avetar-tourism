@@ -287,8 +287,8 @@ export default {
       // Social links: replace with your real pages
       socials: [
         { name: "Instagram", link: "https://www.instagram.com/" },
-        { name: "Facebook", link: "https://www.facebook.com/" },
-        { name: "Telegram", link: "https://t.me/Kavee9902" },
+        { name: "Facebook", link: "https://www.facebook.com/share/1CmPxT4FKU/" },
+        { name: "Telegram", link: "https://t.me/Avatartours" },
       ],
       // ---------------------------------------------------------------------------
 

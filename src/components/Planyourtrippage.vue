@@ -104,20 +104,26 @@
               <input id="p-children" v-model.number="travel.children" type="number" min="0" max="50" />
             </div>
 
+            <!-- Hotel Category: chips, select one or more (same as the navbar inquiry) -->
             <div class="pt-field">
-              <label for="p-hotel">Hotel Category</label>
-              <select id="p-hotel" v-model="travel.hotel" required>
-                <option value="" disabled>Select category</option>
-                <option v-for="h in hotelCategories" :key="h" :value="h">{{ h }}</option>
-              </select>
+              <label id="p-hotel-label">Hotel Category (select one or more)</label>
+              <div class="pt-chips-inline" role="group" aria-labelledby="p-hotel-label">
+                <label v-for="h in hotelCategories" :key="h" class="pt-chip">
+                  <input type="checkbox" :value="h" v-model="travel.hotel" />
+                  <span>{{ h }}</span>
+                </label>
+              </div>
             </div>
 
+            <!-- Meal Plan: chips, select one or more (same as the navbar inquiry) -->
             <div class="pt-field">
-              <label for="p-meal">Meal Plan</label>
-              <select id="p-meal" v-model="travel.mealPlan" required>
-                <option value="" disabled>Select meal plan</option>
-                <option v-for="m in mealPlans" :key="m" :value="m">{{ m }}</option>
-              </select>
+              <label id="p-meal-label">Meal Plan (select one or more)</label>
+              <div class="pt-chips-inline" role="group" aria-labelledby="p-meal-label">
+                <label v-for="m in mealPlans" :key="m" class="pt-chip">
+                  <input type="checkbox" :value="m" v-model="travel.mealPlan" />
+                  <span>{{ m }}</span>
+                </label>
+              </div>
             </div>
 
             <div class="pt-field">
@@ -278,8 +284,8 @@ const emptyTravel = () => ({
   rooms: 1,
   adults: 2,
   children: 0,
-  hotel: "",
-  mealPlan: "",
+  hotel: [],
+  mealPlan: [],
   budget: "",
   interests: [],
   message: "",
@@ -402,8 +408,8 @@ export default {
           rooms: form.rooms,
           adults: form.adults,
           children: form.children || 0,
-          hotel: form.hotel,
-          meal_plan: form.mealPlan,
+          hotel: [].concat(form.hotel).join(", "),
+          meal_plan: [].concat(form.mealPlan).join(", "),
           budget: form.budget || "Not specified",
           interests: form.interests.length ? form.interests.join(", ") : "—",
           message: form.message || "—",
@@ -658,7 +664,7 @@ export default {
   color: #b42318;
 }
 
-/* Interest chips */
+/* Chips (interests fieldset, plus hotel and meal plan groups) */
 .pt-chips {
   flex-direction: row;
   flex-wrap: wrap;
@@ -667,6 +673,12 @@ export default {
 .pt-chips legend {
   width: 100%;
   margin-bottom: 8px;
+}
+.pt-chips-inline {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .pt-chip {
   position: relative;

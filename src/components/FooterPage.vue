@@ -354,7 +354,7 @@ export default {
                 },
                 {
                     name: 'facebook',
-                    link: 'https://www.facebook.com/',
+                    link: 'https://www.facebook.com/share/1CmPxT4FKU/',
                     icon: require('@/assets/social media icon/facebook.png')
                 },
                 {
@@ -364,7 +364,7 @@ export default {
                 },
                 {
                     name: 'telegram',
-                    link: 'https://t.me/Kavee9902',
+                    link: 'https://t.me/Avatartours',
                     icon: require('@/assets/socialmediaicon/telegram.png')
                 },
             ],
