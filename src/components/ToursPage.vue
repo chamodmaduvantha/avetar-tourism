@@ -127,7 +127,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >Ask about this trip</a>
-                <a href="/plan-your-trip" class="tr-card-link">Plan it my way</a>
+                <a :href="`/plan-your-trip?tour=${t.slug}`" class="tr-card-link">Plan it my way</a>
               </div>
             </div>
           </article>

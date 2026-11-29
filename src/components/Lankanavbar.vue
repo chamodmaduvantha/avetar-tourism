@@ -521,7 +521,7 @@ export default {
             phoneRaw: '+94 77 680 9002',
             phoneDisplay: '+94 77 680 9002',
             email: 'lankaroundtrip@gmail.com',
-            openHours: 'Mon – Sat, 8:30 am – 6:00 pm',
+            openHours: 'Daily, 8:30 am – 9:00 pm',
             topbarNote: 'Local guides · Free trip planning',
             // ---------------------------------------------------------------------
 

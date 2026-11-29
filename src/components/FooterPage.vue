@@ -74,7 +74,14 @@
                             </li>
                             <li>
                                 <span class="contact-icon" aria-hidden="true">&#128339;</span>
-                                <span>{{ openHours }}</span>
+                                <div class="hours-wrap">
+                                    <ul class="hours-list" aria-label="Opening hours">
+                                        <li v-for="row in openingTimes" :key="row.day">
+                                            <span>{{ row.day }}</span>
+                                            <span>{{ row.time }}</span>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -322,6 +329,15 @@ export default {
             email: 'lankaroundtrip@gmail.com',
             address: 'No 350/2, Ambalama Mountain, Kapuhempala, Galle, Sri lanka',
             openHours: 'Mon – Sat, 8:30 am – 6:00 pm',
+            openingTimes: [
+                { day: 'Sunday', time: '8:30 AM – 9:00 PM' },
+                { day: 'Monday', time: '8:30 AM – 9:00 PM' },
+                { day: 'Tuesday', time: '8:30 AM – 9:00 PM' },
+                { day: 'Wednesday', time: '8:30 AM – 9:00 PM' },
+                { day: 'Thursday', time: '8:30 AM – 9:00 PM' },
+                { day: 'Friday', time: '8:30 AM – 9:00 PM' },
+                { day: 'Saturday', time: '8:30 AM – 9:00 PM' },
+            ],
             governingLaw: 'Sri Lanka',
             currentYear: new Date().getFullYear(),
             // -------------------------------------------------
@@ -333,8 +349,6 @@ export default {
             quickLinks: [
                 { label: 'Home', href: '/' },
                 { label: 'Tour packages', href: '/packages' },
-                { label: 'Day trips', href: '/day-trips' },
-                { label: 'Hotels & stays', href: '/stays' },
                 { label: 'Plan my trip', href: '/plan' },
                 { label: 'Contact us', href: '/contact' },
             ],
@@ -614,6 +628,29 @@ export default {
 
 .contact-list li > span:last-child {
     padding-top: 6px;
+}
+
+/* ----- Weekly opening hours ----- */
+.hours-wrap {
+    flex: 1;
+    padding-top: 6px;
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.hours-list li:last-child {
+    margin-bottom: 0;
+}
+
+.hours-list li > span:last-child {
+    padding-top: 0;
+    white-space: nowrap;
 }
 
 /* ----- Logos ----- */

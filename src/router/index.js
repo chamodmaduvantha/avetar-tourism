@@ -10,6 +10,7 @@ const PrivacyPolicy  = () => import(/* webpackChunkName: "pages"   */ '../compon
 // ── Plan My Trip (NEW) ────────────────────────────────────────────────────
 const PlanYourTripPage = () => import(/* webpackChunkName: "pages" */ '../components/Planyourtrippage.vue')
 const ToursPage = () => import(/* webpackChunkName: "pages" */ '../components/ToursPage.vue')
+const PlanItMyWayPage = () => import(/* webpackChunkName: "pages" */ '../components/PlanItMyWayPage.vue')
 
 // ── Destinations (NEW) ────────────────────────────────────────────────────
 const DestinationsPage  = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/DestinationsPage.vue')
@@ -88,6 +89,14 @@ const routes = [
       title: 'Tours | Avatar Tours',
       description: 'Browse our Sri Lanka tour routes, from short coastal escapes to two-week island circuits. Every trip is private, flexible and planned around you.',
       canonical: `${BASE_URL}/tours`
+    }
+  },
+  {
+    path: '/plan-it-my-way', name: 'PlanItMyWayPage', component: PlanItMyWayPage,
+    meta: {
+      title: 'Plan It My Way | Avatar Tours',
+      description: 'Pick a Sri Lanka journey, from a 6-day beach break to a 10-day grand tour. See the day-by-day plan and ask us to tailor it to your dates.',
+      canonical: `${BASE_URL}/plan-it-my-way`
     }
   },
   { path: '/packages', redirect: '/tours' },

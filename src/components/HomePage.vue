@@ -875,19 +875,14 @@ export default {
 
       seasons: [
         {
-          months: "Dec – Mar",
-          where: "South and west coasts",
-          note: "Calm seas and dry weather for beaches, Galle and whale watching.",
+          months: "Dec – Apr",
+          where: "Winter Tourist Season",
+          note: "Dry, sunny weather and calm seas on the south and west coasts, with clearer skies in the hill country. Ideal for beaches, Galle, whale watching, Ella and Nuwara Eliya.",
         },
         {
-          months: "Apr – Sep",
-          where: "East coast",
-          note: "The drier season for Trincomalee and the eastern beaches.",
-        },
-        {
-          months: "Jan – Apr",
-          where: "Hill country",
-          note: "Clearer skies for Ella, Nuwara Eliya and the tea estates.",
+          months: "May – Sep",
+          where: "Summer Tourist Season",
+          note: "The drier season for the east coast, including Trincomalee and Arugam Bay, and a good time for the Cultural Triangle and Yala.",
         },
       ],
 
@@ -1806,7 +1801,7 @@ export default {
 /* ===== BEST TIME ===== */
 .lk-time-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 .lk-time {
