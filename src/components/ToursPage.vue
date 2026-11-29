@@ -36,23 +36,23 @@
     <section id="tr-list" class="tr-section" aria-labelledby="tr-list-heading">
       <div class="tr-wrap">
         <div class="tr-head">
-          <p class="tr-eyebrow">Our tours</p>
-          <h2 id="tr-list-heading" class="tr-h2">Start somewhere, then make it yours</h2>
+          <p class="tr-eyebrow">All journeys</p>
+          <h2 id="tr-list-heading" class="tr-h2">Start somewhere, then change everything</h2>
           <p class="tr-sub">
-            Filter by the kind of trip you have in mind, or search by place. Every route is a
-            first draft that we rewrite around your pace and budget.
+            Filter by the kind of trip you have in mind. Every journey is private and includes
+            transport, a chauffeur guide and accommodation, costed to your dates once we know them.
           </p>
         </div>
 
         <!-- Toolbar -->
         <div class="tr-toolbar">
           <div class="tr-search">
-            <label for="tr-search-input" class="tr-visually-hidden">Search tours</label>
+            <label for="tr-search-input" class="tr-visually-hidden">Search journeys</label>
             <input
               id="tr-search-input"
               v-model.trim="query"
               type="search"
-              placeholder="Search by place or trip, e.g. Ella"
+              placeholder="Search a place, a month, an activity"
               autocomplete="off"
             />
           </div>
@@ -89,11 +89,18 @@
         <div v-if="filteredTours.length" class="tr-grid">
           <article class="tr-card" v-for="t in filteredTours" :key="t.slug">
             <div class="tr-card-photo-wrap">
-              <div class="tr-card-photo" :style="{ backgroundImage: `url(${currentSrc(t)})` }" role="img" :aria-label="t.alt"></div>
+              <router-link
+                :to="`/tours/${t.slug}`"
+                class="tr-card-photo-link"
+                :aria-label="`View the ${t.title} tour`"
+                tabindex="-1"
+              >
+                <div class="tr-card-photo" :style="{ backgroundImage: `url(${currentSrc(t)})` }" role="img" :aria-label="t.title"></div>
+              </router-link>
               <span class="tr-card-badge">{{ dayLabel(t.days) }}</span>
 
               <!-- Photo thumbnails: tap one to preview it on the card -->
-              <div v-if="t.shots && t.shots.length > 1" class="tr-thumbs" role="group" :aria-label="`Photos for ${t.title}`">
+              <div v-if="t.shots.length > 1" class="tr-thumbs" role="group" :aria-label="`Photos for ${t.title}`">
                 <button
                   v-for="(s, i) in t.shots"
                   :key="t.slug + '-shot-' + i"
@@ -112,22 +119,25 @@
 
             <div class="tr-card-body">
               <p class="tr-card-category">{{ t.category }}</p>
-              <h3 class="tr-card-title">{{ t.title }}</h3>
-              <p class="tr-card-route">{{ t.route }}</p>
-              <p class="tr-card-text">{{ t.text }}</p>
+              <h3 class="tr-card-title">
+                <router-link :to="`/tours/${t.slug}`" class="tr-card-title-link">{{ t.title }}</router-link>
+              </h3>
+              <p class="tr-card-tagline">{{ t.tagline }}</p>
+              <p class="tr-card-route">{{ routeLabel(t) }}</p>
+              <p class="tr-card-text">{{ t.summary }}</p>
 
               <ul class="tr-card-highlights">
-                <li v-for="h in t.highlights" :key="h">{{ h }}</li>
+                <li v-for="h in t.highlights.slice(0, 3)" :key="h">{{ h }}</li>
               </ul>
 
               <div class="tr-card-actions">
+                <router-link :to="`/tours/${t.slug}`" class="tr-btn tr-btn-solid">View Tour</router-link>
                 <a
                   :href="whatsappFor(t)"
-                  class="tr-btn tr-btn-solid"
+                  class="tr-card-link"
                   target="_blank"
                   rel="noopener noreferrer"
                 >Ask about this trip</a>
-                <a :href="`/plan-your-trip?tour=${t.slug}`" class="tr-card-link">Plan it my way</a>
               </div>
             </div>
           </article>
@@ -238,73 +248,21 @@
 import LankaNavBar from "./Lankanavbar.vue";
 import FooterPage from "./FooterPage.vue";
 import ArrowButton from "./ArrowButton.vue";
+import { tours, FILTERS, BRAND, dayLabel, whatsappLink } from "@/data/tours";
 
 // Same local images the home page uses (src/assets/carousel)
-import imgAmbuluwawa from "@/assets/carousel/Ambuluwawa.jpg";
 import imgBeach from "@/assets/carousel/Beach.jpg";
-import imgGalle from "@/assets/carousel/Gallefort.jpg";
-import imgMirissa from "@/assets/carousel/Mirissa.jpg";
 import imgNineArch from "@/assets/carousel/Ninearch.jpg";
-import imgSigiriya from "@/assets/carousel/Seegiriya.png";
 
-// Hosted images (ImageKit)
+// Hosted images (ImageKit), used by the "Places you will see" tiles
 const CDN = "https://ik.imagekit.io/mg2l86pyn";
 const photos = {
-  kandy: [
-    `${CDN}/Kandy/Kandy.jpg`,
-    `${CDN}/Kandy/Kandy-1.jpg`,
-    `${CDN}/Kandy/Kandy-2.jpg`,
-    `${CDN}/Kandy/Kandy-3.jpg`,
-    `${CDN}/Kandy/Kandy-4.jpg`,
-    `${CDN}/Kandy/Kandy-5.jpg`,
-  ],
-  yala: [
-    `${CDN}/Yala/Yala.jpg`,
-    `${CDN}/Yala/Yala-1.jpg`,
-    `${CDN}/Yala/Yala-2.jpg`,
-    `${CDN}/Yala/Yala-3.jpg`,
-    `${CDN}/Yala/Yala-5.jpg`,
-    `${CDN}/Yala/Yala-6.jpg`,
-  ],
-  galle: [
-    `${CDN}/Gallefort/Galle-Fort.png`,
-    `${CDN}/Gallefort/GalleFort-1.jpg`,
-    `${CDN}/Gallefort/GalleFort-2.jpeg`,
-    `${CDN}/Gallefort/GalleFort-3.jpg`,
-    `${CDN}/Gallefort/GalleFort-4.jpg`,
-    `${CDN}/Gallefort/GalleFort-5.jpg`,
-  ],
-  sigiriya: [
-    `${CDN}/Seegiriya/Seegiriya.png`,
-    `${CDN}/Seegiriya/Seegiriya-1.jpg`,
-    `${CDN}/Seegiriya/Seegiriya-2.jpg`,
-    `${CDN}/Seegiriya/Seegiriya-3.jpg`,
-  ],
-  ancient: [
-    `${CDN}/AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-1.png`,
-    `${CDN}/AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-2.png`,
-    `${CDN}/AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-3.png`,
-    `${CDN}/AnuradhapuraPolonnaruwa/AnuradhapuraPolonnaruwa-4.jpg`,
-  ],
-  ella: [
-    `${CDN}/NineArch/Ninearch.jpg`,
-    `${CDN}/NineArch/NineArch-1.jpg`,
-    `${CDN}/NineArch/NineArch-2.jpg`,
-  ],
-  ambuluwawa: `${CDN}/NineArch/Ambuluwawa.jpg`,
-  nuwaraEliya: [
-    `${CDN}/NineArch/Nuwara-Eliya-1.jpg`,
-    `${CDN}/NineArch/Nuwara-Eliya-2.jpg`,
-  ],
-  // Extra photos from the Galary folder, used so no two tour cards show the same main picture
-  gallery: {
-    colombo: `${CDN}/Galary/Colombo.jpeg`,
-    mirissa: `${CDN}/Galary/Mirissa-2.jpg`,
-    nuwaraEliya: `${CDN}/Galary/NuwaraEliya.jpg`,
-    nuwaraEliya2: `${CDN}/Galary/NuwaraEliya2.jpg`,
-    nuwaraEliya3: `${CDN}/Galary/NuwaraEliya3.jpg`,
-    sigiriya: `${CDN}/Galary/Seegiriya-5.jpg`,
-  },
+  sigiriya: `${CDN}/Seegiriya/Seegiriya-1.jpg`,
+  kandy: `${CDN}/Kandy/Kandy.jpg`,
+  ella: `${CDN}/NineArch/NineArch-1.jpg`,
+  galle: `${CDN}/Gallefort/GalleFort-1.jpg`,
+  yala: `${CDN}/Yala/Yala.jpg`,
+  nuwaraEliya: `${CDN}/NineArch/Nuwara-Eliya-1.jpg`,
 };
 
 export default {
@@ -316,13 +274,10 @@ export default {
   },
   data() {
     return {
-      // ---- EDIT: brand details (keep in sync with the nav bar, home page and footer) ----
-      brandName: "Ceylon Escapes",
-      phoneRaw: "+94776809002",
-      phoneDisplay: "+94 77 680 9002",
-      // WhatsApp needs the number in international format with no + and no spaces
-      whatsappNumber: "94776809002",
-      // -----------------------------------------------------------------------------------
+      // Brand details live in src/data/tours.js (BRAND) so the list page and detail pages stay in sync
+      brandName: BRAND.name,
+      phoneRaw: BRAND.phoneRaw,
+      phoneDisplay: BRAND.phoneDisplay,
 
       heroBg: imgNineArch,
       ctaBg: imgBeach,
@@ -337,130 +292,12 @@ export default {
       // Photo tiles in the "Places you will see" section.
       // `name` is used as the search term, so it must appear in a tour's route.
       places: [
-        { name: "Sigiriya", region: "Cultural Triangle", src: photos.sigiriya[1] },
-        { name: "Kandy", region: "Central highlands", src: photos.kandy[0] },
-        { name: "Ella", region: "Hill country", src: photos.ella[1] },
-        { name: "Galle", region: "South coast", src: photos.galle[1] },
-        { name: "Yala", region: "Southeast", src: photos.yala[0] },
-        { name: "Nuwara Eliya", region: "Tea country", src: photos.nuwaraEliya[0] },
-      ],
-
-      // Placeholder tours: adjust days, routes, text and highlights to your real packages.
-      // `slug` must be unique. `category` must match one of the filter names shown on the page.
-      // `shots` are the thumbnails on the card (the first one should match `src`).
-      // Each tour now has its own main picture (`src`), so no two cards look the same.
-      tours: [
-        {
-          slug: "ancient-cities-and-kandy",
-          days: 5,
-          category: "Culture & Heritage",
-          title: "Ancient cities and Kandy",
-          route: "Negombo, Sigiriya, Kandy",
-          text: "Rock fortress, cave temples and the hill capital, with time to wander between them.",
-          highlights: ["Sigiriya at sunrise", "Cave temple visit", "Temple of the Tooth"],
-          src: imgSigiriya,
-          shots: [imgSigiriya, photos.sigiriya[1], photos.ancient[0], photos.kandy[0]],
-          alt: "Sigiriya rock fortress",
-        },
-        {
-          slug: "tea-country-by-train",
-          days: 4,
-          category: "Hill Country",
-          title: "Tea country by train",
-          route: "Kandy, Nuwara Eliya, Ella",
-          text: "Slow rail journeys, plantation walks and sunrise viewpoints in the cool hills.",
-          highlights: ["Scenic train ride", "Tea estate visit", "Nine Arch Bridge"],
-          src: imgNineArch,
-          shots: [imgNineArch, photos.ella[1], photos.nuwaraEliya[0], photos.kandy[1]],
-          alt: "Train on the Nine Arch Bridge in Ella",
-        },
-        {
-          slug: "south-coast-and-wildlife",
-          days: 6,
-          category: "Wildlife",
-          title: "South coast and wildlife",
-          route: "Galle, Mirissa, Yala",
-          text: "Fort town mornings, beach afternoons and a safari at first light.",
-          highlights: ["Yala jeep safari", "Galle Fort walk", "Time on the beach"],
-          src: imgBeach,
-          shots: [imgBeach, photos.yala[0], photos.yala[1], photos.galle[1]],
-          alt: "Palm trees on a southern beach",
-        },
-        {
-          slug: "whale-watching-weekend",
-          days: 3,
-          category: "Wildlife",
-          title: "Whale watching weekend",
-          route: "Galle, Mirissa",
-          text: "A short coastal escape built around an early boat trip in whale season, from December to March.",
-          highlights: ["Morning boat trip", "Sunset at Galle Fort", "Beach time in Mirissa"],
-          src: imgMirissa,
-          shots: [imgMirissa, photos.galle[2], photos.galle[3]],
-          alt: "Beach at Mirissa",
-        },
-        {
-          // FIXED: was using imgMirissa (same as the whale watching card)
-          slug: "beach-days-south-coast",
-          days: 5,
-          category: "Beach & Coast",
-          title: "Beach days on the south coast",
-          route: "Galle, Mirissa",
-          text: "Unhurried days by the sea, with Galle Fort in the cool of the afternoon and nothing booked in the middle.",
-          highlights: ["Beachfront stay", "Snorkelling or surf lesson", "Fort town evenings"],
-          src: photos.gallery.mirissa,
-          shots: [photos.gallery.mirissa, photos.galle[4], photos.galle[5]],
-          alt: "Palm-lined beach in Mirissa",
-        },
-        {
-          slug: "adventure-in-the-hills",
-          days: 7,
-          category: "Adventure",
-          title: "Adventure in the hills",
-          route: "Kandy, Ambuluwawa, Ella, Nuwara Eliya",
-          text: "An active week of viewpoints, waterfalls and walks, with train rides to rest between them.",
-          highlights: ["Ambuluwawa viewpoint", "Hikes around Ella", "Hill-country train"],
-          src: imgAmbuluwawa,
-          shots: [imgAmbuluwawa, photos.ella[2], photos.nuwaraEliya[1], photos.kandy[2]],
-          alt: "Ambuluwawa tower above green hills",
-        },
-        {
-          // FIXED: was using imgBeach (same as the south coast and wildlife card)
-          slug: "honeymoon-island-escape",
-          days: 8,
-          category: "Honeymoon",
-          title: "Honeymoon island escape",
-          route: "Sigiriya, Ella, Galle, Mirissa",
-          text: "Boutique stays, quiet mornings and a few well-chosen experiences, ending with days by the sea.",
-          highlights: ["Boutique hotels", "Sunset on the Galle ramparts", "Private transfers"],
-          src: photos.gallery.nuwaraEliya2,
-          shots: [photos.gallery.nuwaraEliya2, photos.sigiriya[2], photos.gallery.nuwaraEliya3, photos.gallery.sigiriya],
-          alt: "Misty hill country scenery",
-        },
-        {
-          slug: "island-highlights",
-          days: 10,
-          category: "Culture & Heritage",
-          title: "Island highlights",
-          route: "Negombo, Sigiriya, Kandy, Ella, Yala, Galle",
-          text: "The classic loop at a relaxed pace: ancient cities, tea country by train, a safari and the southern coast.",
-          highlights: ["Two UNESCO sites", "Scenic train ride", "Safari and fort town"],
-          src: imgGalle,
-          shots: [imgGalle, photos.sigiriya[3], photos.kandy[3], photos.yala[2]],
-          alt: "Galle Fort lighthouse by the sea",
-        },
-        {
-          // FIXED: was using imgAmbuluwawa (same as the adventure in the hills card)
-          slug: "grand-island-circuit",
-          days: 14,
-          category: "Adventure",
-          title: "Grand island circuit",
-          route: "Negombo, Sigiriya, Kandy, Nuwara Eliya, Ella, Yala, Mirissa, Galle",
-          text: "Two weeks with room to breathe: the cultural north, the hills, the wildlife parks and a long finish on the coast.",
-          highlights: ["Time at every stop", "Rest days built in", "Fully tailored route"],
-          src: photos.gallery.colombo,
-          shots: [photos.gallery.colombo, photos.ancient[1], photos.yala[3], photos.ella[0]],
-          alt: "Sri Lanka island journey",
-        },
+        { name: "Sigiriya", region: "Cultural Triangle", src: photos.sigiriya },
+        { name: "Kandy", region: "Central highlands", src: photos.kandy },
+        { name: "Ella", region: "Hill country", src: photos.ella },
+        { name: "Galle", region: "South coast", src: photos.galle },
+        { name: "Yala", region: "Southeast", src: photos.yala },
+        { name: "Nuwara Eliya", region: "Tea country", src: photos.nuwaraEliya },
       ],
 
       promises: [
@@ -484,19 +321,18 @@ export default {
     };
   },
   computed: {
+    // Card data comes from src/data/tours.js; `shots` are the card thumbnails (first = main photo)
+    allTours() {
+      return tours.map((t) => ({ ...t, shots: t.gallery.slice(0, 4) }));
+    },
     categories() {
-      const seen = [];
-      this.tours.forEach((t) => {
-        if (!seen.includes(t.category)) seen.push(t.category);
-      });
-      return ["All", ...seen];
+      return FILTERS;
     },
     filteredTours() {
       const q = this.query.toLowerCase();
-      let list = this.tours.filter((t) => {
-        const inCategory = this.activeCategory === "All" || t.category === this.activeCategory;
-        const haystack = `${t.title} ${t.route} ${t.text} ${t.category}`.toLowerCase();
-        return inCategory && (!q || haystack.includes(q));
+      let list = this.allTours.filter((t) => {
+        const inCategory = this.activeCategory === "All" || t.tags.includes(this.activeCategory);
+        return inCategory && (!q || this.searchText(t).includes(q));
       });
       if (this.sortBy === "shortest") {
         list = [...list].sort((a, b) => a.days - b.days);
@@ -506,17 +342,37 @@ export default {
       return list;
     },
     generalWhatsapp() {
-      const text = `Hello ${this.brandName}, I would like to plan a trip to Sri Lanka.`;
-      return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      return whatsappLink(`Hello ${this.brandName}, I would like to plan a trip to Sri Lanka.`);
     },
   },
   methods: {
-    dayLabel(days) {
-      return `${days} ${days === 1 ? "day" : "days"}`;
+    dayLabel,
+    searchText(t) {
+      return [
+        t.title,
+        t.tagline,
+        t.summary,
+        t.category,
+        t.tags.join(" "),
+        t.route.join(" "),
+        t.highlights.join(" "),
+        t.notes.join(" "),
+        t.itinerary.map((d) => `${d.place} ${d.title}`).join(" "),
+        `${t.days} day`,
+      ]
+        .join(" ")
+        .toLowerCase();
+    },
+    routeLabel(t) {
+      const first = t.route[0];
+      const last = t.route[t.route.length - 1];
+      if (t.route.length <= 1) return first;
+      return `${first} to ${last}, ${t.destinations} stops`;
     },
     whatsappFor(tour) {
-      const text = `Hello ${this.brandName}, I would like to know more about the "${tour.title}" trip (${this.dayLabel(tour.days)}).`;
-      return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      return whatsappLink(
+        `Hello ${this.brandName}, I would like to know more about the "${tour.title}" trip (${dayLabel(tour.days)}).`
+      );
     },
     resetFilters() {
       this.query = "";
@@ -529,11 +385,7 @@ export default {
       return this.activeShot[tour.slug] || 0;
     },
     currentSrc(tour) {
-      const shots = tour.shots;
-      if (shots && shots.length) {
-        return shots[this.shotIndex(tour)] || tour.src;
-      }
-      return tour.src;
+      return tour.shots[this.shotIndex(tour)] || tour.hero;
     },
     setShot(slug, index) {
       if (this.activeShot[slug] === index) return;
@@ -843,10 +695,14 @@ export default {
   position: relative;
   overflow: hidden;
 }
+.tr-card-photo-link {
+  display: block;
+}
 .tr-card-photo {
   height: 220px;
   background-size: cover;
   background-position: center;
+  background-color: #dbe7f5;
   transition: transform 0.7s ease;
 }
 .tr-card:hover .tr-card-photo {
@@ -875,6 +731,7 @@ export default {
   gap: 8px;
   padding: 34px 14px 12px;
   background: linear-gradient(to top, rgba(11, 42, 74, 0.8), rgba(11, 42, 74, 0));
+  pointer-events: none;
 }
 .tr-thumb {
   flex: 0 0 auto;
@@ -887,6 +744,7 @@ export default {
   border-radius: 12px;
   cursor: pointer;
   opacity: 0.85;
+  pointer-events: auto;
   transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 .tr-thumb:hover {
@@ -929,9 +787,28 @@ export default {
   line-height: 1.2;
   color: var(--navy);
 }
+.tr-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.tr-card-title-link:hover {
+  color: var(--blue);
+}
+.tr-card-title-link:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.tr-card-tagline {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
 .tr-card-route {
   margin: 0 0 12px;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.4;
   color: var(--muted);
@@ -953,9 +830,10 @@ export default {
   padding: 5px 12px;
   font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--blue);
   background: #e6f1fd;
-  border-radius: 999px;
+  border-radius: 14px;
 }
 .tr-card-actions {
   display: flex;

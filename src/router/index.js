@@ -11,6 +11,7 @@ const PrivacyPolicy  = () => import(/* webpackChunkName: "pages"   */ '../compon
 const PlanYourTripPage = () => import(/* webpackChunkName: "pages" */ '../components/Planyourtrippage.vue')
 const ToursPage = () => import(/* webpackChunkName: "pages" */ '../components/ToursPage.vue')
 const PlanItMyWayPage = () => import(/* webpackChunkName: "pages" */ '../components/PlanItMyWayPage.vue')
+const TourDetailPage = () => import(/* webpackChunkName: "pages" */ '../components/TourDetailPage.vue')
 
 // ── Destinations (NEW) ────────────────────────────────────────────────────
 const DestinationsPage  = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/DestinationsPage.vue')
@@ -88,6 +89,14 @@ const routes = [
     meta: {
       title: 'Tours | Avatar Tours',
       description: 'Browse our Sri Lanka tour routes, from short coastal escapes to two-week island circuits. Every trip is private, flexible and planned around you.',
+      canonical: `${BASE_URL}/tours`
+    }
+  },
+  {
+    path: '/tours/:slug', name: 'TourDetailPage', component: TourDetailPage,
+    meta: {
+      title: 'Tour | Avatar Tours',
+      description: 'Day-by-day plan, inclusions and enquiry form for this private Sri Lanka journey.',
       canonical: `${BASE_URL}/tours`
     }
   },
