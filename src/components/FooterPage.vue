@@ -381,6 +381,11 @@ export default {
                     link: 'https://t.me/Avatartours',
                     icon: require('@/assets/socialmediaicon/telegram.png')
                 },
+                {
+                    name: 'tripadvisor',
+                    link: 'https://www.tripadvisor.com/Profile/Avatartours',
+                    icon: require('@/assets/social media icon/tripadvisor.png')
+                },
             ],
             showPrivacyPolicy: false,
             showTermsOfService: false,
