@@ -412,6 +412,114 @@
       </div>
     </section>
 
+    <!-- Traveller reviews -->
+    <section id="reviews" class="lk-section" aria-labelledby="reviews-heading">
+      <div class="lk-wrap">
+        <div class="lk-head">
+          <p class="lk-eyebrow">Traveller reviews</p>
+          <h2 id="reviews-heading" class="lk-h2">Kind words from our guests</h2>
+          <p class="lk-sub">Real moments from the island, shared by the people who travelled with us.</p>
+        </div>
+
+        <div class="lk-rv-summary">
+          <div class="lk-rv-score">
+            <p class="lk-rv-score-num">{{ averageRating }}</p>
+            <div>
+              <span
+                class="lk-rv-stars lk-rv-stars-lg"
+                :style="{ '--rating': averageRating }"
+                role="img"
+                :aria-label="`${averageRating} out of 5 stars`"
+              >★★★★★</span>
+              <p class="lk-rv-score-note">Based on {{ reviews.length }} guest reviews</p>
+            </div>
+          </div>
+          <ul class="lk-rv-bars">
+            <li v-for="b in ratingBreakdown" :key="b.star">
+              <span class="lk-rv-bar-label">{{ b.star }} ★</span>
+              <span class="lk-rv-bar"><span class="lk-rv-bar-fill" :style="{ width: b.pct + '%' }"></span></span>
+              <span class="lk-rv-bar-pct">{{ b.pct }}%</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="lk-rv-marquee">
+        <div class="lk-rv-track">
+          <article
+            class="lk-rv"
+            v-for="(r, i) in marqueeReviews"
+            :key="'rv' + i"
+            :aria-hidden="i >= reviews.length"
+          >
+            <div class="lk-rv-top">
+              <span
+                class="lk-rv-stars"
+                :style="{ '--rating': r.rating }"
+                role="img"
+                :aria-label="`${r.rating} out of 5 stars`"
+              >★★★★★</span>
+              <span class="lk-rv-date">{{ r.date }}</span>
+            </div>
+            <h3 class="lk-rv-title">{{ r.title }}</h3>
+            <blockquote class="lk-rv-text">{{ r.text }}</blockquote>
+            <div class="lk-rv-person">
+              <span class="lk-rv-avatar" aria-hidden="true">{{ r.initials }}</span>
+              <div>
+                <p class="lk-rv-name">{{ r.name }}</p>
+                <p class="lk-rv-meta">{{ r.country }} · {{ r.trip }}</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="lk-section lk-sand" aria-labelledby="faq-heading">
+      <div class="lk-wrap">
+        <div class="lk-head lk-faq-head">
+          <p class="lk-eyebrow">Questions</p>
+          <h2 id="faq-heading" class="lk-h2">We will be happy to answer them</h2>
+          <p class="lk-sub">
+            Cannot find what you need? Call {{ phoneDisplay }} or message us on WhatsApp.
+          </p>
+        </div>
+
+        <div class="lk-faq-list">
+          <div
+            class="lk-faq"
+            v-for="(f, i) in faqs"
+            :key="f.q"
+            :class="{ 'is-open': openFaq === i }"
+          >
+            <h3 class="lk-faq-q">
+              <button
+                type="button"
+                class="lk-faq-btn"
+                :id="`lk-faq-btn-${i}`"
+                :aria-expanded="openFaq === i ? 'true' : 'false'"
+                :aria-controls="`lk-faq-panel-${i}`"
+                @click="toggleFaq(i)"
+              >
+                <span>{{ f.q }}</span>
+                <span class="lk-faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              class="lk-faq-panel"
+              :id="`lk-faq-panel-${i}`"
+              role="region"
+              :aria-labelledby="`lk-faq-btn-${i}`"
+            >
+              <p class="lk-faq-a">{{ f.a }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section id="contact" class="lk-cta" aria-labelledby="cta-heading">
       <span class="lk-cta-bg" :style="{ backgroundImage: `url(${ctaBg})` }" aria-hidden="true"></span>
@@ -886,6 +994,107 @@ export default {
         },
       ],
 
+      // Sample questions and answers: edit these to match your real policies.
+      openFaq: 0,
+      faqs: [
+        {
+          q: "How to choose a tour in Sri Lanka?",
+          a: "Start with what you enjoy most: ancient history, hill country, wildlife or beaches. Tell us your dates and interests and we will suggest a route, then adjust it until it fits your pace and budget.",
+        },
+        {
+          q: "Which trips are the most popular with travellers?",
+          a: "Our most requested trips are the Cultural Triangle with Kandy, the tea country train ride to Ella, and the south coast with a safari in Yala. Each one can be shortened, stretched or mixed with another.",
+        },
+        {
+          q: "Do I need to book in advance?",
+          a: "We recommend booking at least a few weeks ahead, and earlier for December to April, when hotels and safari jeeps fill up quickly. Last-minute trips are sometimes possible, so just ask.",
+        },
+        {
+          q: "Are there trips for families with children?",
+          a: "Yes. We plan shorter driving days, child-friendly stops and comfortable stays, and we choose activities such as gentle train rides, beaches and wildlife safaris that suit younger travellers.",
+        },
+        {
+          q: "What is the best season to visit Sri Lanka?",
+          a: "Sri Lanka has two monsoons, so there is always a sunny coast. The south and west are best from December to April, and the east coast from May to September. The hill country and Cultural Triangle are good for most of the year.",
+        },
+        {
+          q: "Is it possible to change the route?",
+          a: "Yes. Every itinerary can be changed before and during your trip. Swap a stop, slow the pace or add a beach day, and we will rework the plan with you.",
+        },
+        {
+          q: "How do I get to the meeting point?",
+          a: "Most of our trips start with a pickup from the airport, your hotel or another place you choose. We send the exact meeting point and your driver's details before you travel.",
+        },
+        {
+          q: "How do I stay safe during the trip?",
+          a: "You travel with licensed guides and experienced drivers, and we brief you on temple etiquette, sea conditions and wildlife viewing. Our team is also reachable by phone or WhatsApp throughout your trip.",
+        },
+      ],
+
+      // Dummy reviews: replace with real feedback when you have it.
+      reviews: [
+        {
+          name: "Emma Richardson",
+          initials: "ER",
+          country: "United Kingdom",
+          trip: "Ancient cities and Kandy",
+          date: "November 2026",
+          rating: 5,
+          title: "Sigiriya at sunrise was unforgettable",
+          text: "Our guide knew exactly when to start the climb, so we reached the top before the crowds and the mist. Every hotel was lovely and the driver was always on time. We felt looked after from the first day to the last.",
+        },
+        {
+          name: "Lukas Weber",
+          initials: "LW",
+          country: "Germany",
+          trip: "Tea country by train",
+          date: "October 2026",
+          rating: 5,
+          title: "The train to Ella is a must",
+          text: "Perfectly planned, with no stress at all. They booked the best seats on the train and arranged a lovely plantation walk in Nuwara Eliya. It was relaxed, and we still saw so much.",
+        },
+        {
+          name: "Priya & Arun Nair",
+          initials: "PN",
+          country: "India",
+          trip: "South coast and wildlife",
+          date: "September 2026",
+          rating: 5,
+          title: "A honeymoon we will never forget",
+          text: "Galle Fort at sunset, whale watching in Mirissa and a leopard sighting in Yala, all in one week. The team even surprised us with a candlelit beach dinner.",
+        },
+        {
+          name: "Sophie Laurent",
+          initials: "SL",
+          country: "France",
+          trip: "Ancient cities and Kandy",
+          date: "August 2026",
+          rating: 4,
+          title: "Great guides and warm hospitality",
+          text: "Our guide made the history of Anuradhapura come alive. Just one small note: the Kandy drive was a little long, but the team adjusted our schedule the same day. Would happily travel with them again.",
+        },
+        {
+          name: "James Carter",
+          initials: "JC",
+          country: "Australia",
+          trip: "South coast and wildlife",
+          date: "July 2026",
+          rating: 5,
+          title: "Best family holiday we have had",
+          text: "Travelling with two kids can be hard, but they made it easy. Child-friendly stops, comfortable stays and a safari the kids still talk about. The 24/7 support gave us great peace of mind.",
+        },
+        {
+          name: "Hana Takahashi",
+          initials: "HT",
+          country: "Japan",
+          trip: "Tea country by train",
+          date: "June 2026",
+          rating: 4,
+          title: "Beautiful hills and friendly people",
+          text: "The scenery around Ella and Nuwara Eliya was breathtaking. Everything was well organised and the local food recommendations were excellent. I would suggest bringing a light jacket for the evenings.",
+        },
+      ],
+
       help: [
         {
           title: "Local guides",
@@ -909,6 +1118,23 @@ export default {
   computed: {
     whatsappLink() {
       return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.whatsappMessage)}`;
+    },
+
+    // Doubled so the loop is seamless (track slides exactly -50%)
+    marqueeReviews() {
+      return [...this.reviews, ...this.reviews];
+    },
+
+    // Review summary (calculated from the reviews list)
+    averageRating() {
+      const total = this.reviews.reduce((sum, r) => sum + r.rating, 0);
+      return (total / this.reviews.length).toFixed(1);
+    },
+    ratingBreakdown() {
+      return [5, 4, 3, 2, 1].map((star) => {
+        const count = this.reviews.filter((r) => Math.round(r.rating) === star).length;
+        return { star, count, pct: Math.round((count / this.reviews.length) * 100) };
+      });
     },
 
     // The list is doubled so the loop is seamless (track slides exactly -50%)
@@ -975,6 +1201,9 @@ export default {
     project(lng, lat) {
       const scale = 130; // pixels per degree
       return [(lng - 79.6) * scale + 70, (9.95 - lat) * scale + 14];
+    },
+    toggleFaq(i) {
+      this.openFaq = this.openFaq === i ? -1 : i;
     },
     runCounters() {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1877,6 +2106,343 @@ export default {
   margin: 0;
   line-height: 1.6;
   color: var(--muted);
+}
+
+/* ===== TRAVELLER REVIEWS ===== */
+.lk-rv-stars {
+  --pct: calc(var(--rating) / 5 * 100%);
+  display: inline-block;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--sun) var(--pct), #d8dee6 var(--pct));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.lk-rv-stars-lg {
+  font-size: 1.7rem;
+}
+.lk-rv-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 48px;
+  margin-bottom: 36px;
+  padding: 28px 36px;
+  background: linear-gradient(135deg, #f2f8ff 0%, #e6f1fd 100%);
+  border-left: 5px solid var(--blue-bright);
+  border-radius: 0 18px 18px 0;
+  box-shadow: var(--shadow-sm);
+}
+.lk-rv-score {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.lk-rv-score-num {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--navy);
+}
+.lk-rv-score-note {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.lk-rv-bars {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lk-rv-bars li {
+  display: grid;
+  grid-template-columns: 34px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.lk-rv-bar {
+  height: 8px;
+  overflow: hidden;
+  background: #d3e3f6;
+  border-radius: 999px;
+}
+.lk-rv-bar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sun), #f0a21f);
+  border-radius: 999px;
+}
+.lk-rv-bar-pct {
+  text-align: right;
+  color: var(--muted);
+}
+.lk-rv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.lk-rv {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 24px;
+  background: #fff;
+  border: 1px solid #e3dccb;
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.lk-rv:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+.lk-rv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lk-rv-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.lk-rv-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--navy);
+}
+.lk-rv-text {
+  flex: 1;
+  margin: 0 0 22px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.lk-rv-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #efe9da;
+}
+.lk-rv-avatar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(21, 101, 192, 0.3);
+}
+.lk-rv-name {
+  margin: 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+.lk-rv-meta {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+@media (max-width: 1024px) {
+  .lk-rv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lk-rv-summary {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+@media (max-width: 640px) {
+  .lk-rv-grid {
+    grid-template-columns: 1fr;
+  }
+  .lk-rv-summary {
+    padding: 22px 20px;
+  }
+  .lk-rv-score-num {
+    font-size: 3.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-rv {
+    transition: none;
+  }
+  .lk-rv:hover {
+    transform: none;
+  }
+}
+
+/* Reviews marquee */
+.lk-rv-marquee {
+  overflow: hidden;
+  padding: 16px 0 24px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.lk-rv-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  animation: lk-rv-scroll 70s linear infinite;
+}
+.lk-rv-marquee:hover .lk-rv-track {
+  animation-play-state: paused;
+}
+.lk-rv-track .lk-rv {
+  flex: 0 0 clamp(290px, 28vw, 380px);
+  margin-right: 24px;
+}
+@keyframes lk-rv-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-rv-track {
+    animation: none;
+  }
+  .lk-rv-marquee {
+    overflow-x: auto;
+  }
+}
+
+/* ===== FAQ ===== */
+.lk-faq-head {
+  text-align: center;
+}
+.lk-faq-head .lk-eyebrow {
+  justify-content: center;
+}
+.lk-faq-head .lk-h2 {
+  max-width: 24ch;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.lk-faq-head .lk-sub {
+  margin: 0 auto;
+}
+.lk-faq-list {
+  max-width: 880px;
+  margin: 0 auto;
+  border-top: 1px solid #e3dccb;
+}
+.lk-faq {
+  border-bottom: 1px solid #e3dccb;
+}
+.lk-faq-q {
+  margin: 0;
+}
+.lk-faq-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 24px 6px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.lk-faq-btn:hover,
+.lk-faq.is-open .lk-faq-btn {
+  color: var(--blue);
+}
+.lk-faq-btn:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+/* plus / minus built from two bars */
+.lk-faq-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+}
+.lk-faq-icon::before,
+.lk-faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: #f0a21f;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+.lk-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.lk-faq.is-open .lk-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+/* the answer opens by animating the grid row height */
+.lk-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.lk-faq.is-open .lk-faq-panel {
+  grid-template-rows: 1fr;
+}
+.lk-faq-a {
+  min-height: 0;
+  margin: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  max-width: 72ch;
+  line-height: 1.7;
+  color: var(--muted);
+  transition: padding 0.3s ease;
+}
+.lk-faq.is-open .lk-faq-a {
+  padding: 0 6px 24px;
+}
+@media (max-width: 560px) {
+  .lk-faq-btn {
+    padding: 20px 4px;
+    font-size: 1.05rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-faq-btn,
+  .lk-faq-panel,
+  .lk-faq-a,
+  .lk-faq-icon::before,
+  .lk-faq-icon::after {
+    transition: none;
+  }
 }
 
 /* ===== CTA ===== */

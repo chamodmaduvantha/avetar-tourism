@@ -195,25 +195,40 @@
       </div>
     </section>
 
-    <!-- ===== Team ===== -->
-    <section class="ab-section" aria-labelledby="ab-team-heading">
-      <div class="ab-wrap">
-        <div class="ab-head">
-          <p class="ab-eyebrow">Our team</p>
-          <h2 id="ab-team-heading" class="ab-h2">The people you will talk to</h2>
-          <p class="ab-sub">A small team that plans your trip and stays reachable while you travel.</p>
-        </div>
+    <!-- ===== About me ===== -->
+    <section id="ab-me" class="ab-section" aria-labelledby="ab-me-heading">
+      <div class="ab-wrap ab-me-grid">
+        <figure class="ab-me-photo">
+          <img :src="aboutMe.photo" :alt="aboutMe.name" loading="lazy" />
+          <figcaption class="ab-me-tag">
+            <strong>{{ aboutMe.name }}</strong>
+            <span>{{ aboutMe.role }}</span>
+          </figcaption>
+        </figure>
 
-        <div class="ab-team-grid">
-          <article class="ab-member" v-for="m in team" :key="m.name">
-            <span class="ab-member-photo">
-              <img v-if="m.photo" :src="m.photo" :alt="m.name" loading="lazy" />
-              <span v-else aria-hidden="true">{{ initials(m.name) }}</span>
-            </span>
-            <h3 class="ab-member-name">{{ m.name }}</h3>
-            <p class="ab-member-role">{{ m.role }}</p>
-            <p class="ab-member-text">{{ m.text }}</p>
-          </article>
+        <div class="ab-me-body">
+          <p class="ab-eyebrow">About me</p>
+          <h2 id="ab-me-heading" class="ab-h2">Hello, I am {{ aboutMe.name }}</h2>
+          <span class="ab-rule" aria-hidden="true"></span>
+
+          <p class="ab-lead" v-for="(p, i) in aboutMe.intro" :key="i">{{ p }}</p>
+
+          <ul class="ab-me-creds">
+            <li
+              class="ab-me-cred"
+              v-for="c in aboutMe.credentials"
+              :key="c.title"
+              :class="{ 'is-current': c.current }"
+            >
+              <span class="ab-me-cred-status">{{ c.status }}</span>
+              <h3 class="ab-me-cred-title">{{ c.title }}</h3>
+              <p class="ab-me-cred-text">{{ c.text }}</p>
+            </li>
+          </ul>
+
+          <ul class="ab-me-skills" aria-label="Areas of training">
+            <li v-for="s in aboutMe.skills" :key="s">{{ s }}</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -311,6 +326,9 @@ import imgGalle from "@/assets/carousel/Gallefort.jpg";
 import imgMirissa from "@/assets/carousel/Mirissa.jpg";
 import imgNineArch from "@/assets/carousel/Ninearch.jpg";
 import imgSigiriya from "@/assets/carousel/Seegiriya.png";
+
+// Your photo (src/assets/myphoto.jpeg)
+import imgMe from "@/assets/myphoto.jpeg";
 
 export default {
   name: "AboutUsPage",
@@ -435,25 +453,39 @@ export default {
         },
       ],
 
-      // Placeholder team: replace names, roles and text. Add `photo: require('@/assets/team/name.jpg')`
-      // to a member to show a photo instead of initials.
-      team: [
-        {
-          name: "Founder Name",
-          role: "Founder and lead planner",
-          text: "Designs the island routes and checks every new stay in person.",
-        },
-        {
-          name: "Guide Name",
-          role: "Senior guide",
-          text: "Licensed national guide with deep knowledge of the Cultural Triangle.",
-        },
-        {
-          name: "Coordinator Name",
-          role: "Guest support",
-          text: "Your contact before and during the trip, in English and Sinhala.",
-        },
-      ],
+      // About me: edit the name, role, intro text, diplomas and skill tags here.
+      aboutMe: {
+        name: "Kavindu Lakshan",
+        role: "Travel and tourism professional",
+        photo: imgMe,
+        intro: [
+          "I am a Sri Lankan travel professional who loves turning a few ideas and a set of dates into a trip people remember for years. For me, a good journey is not about seeing more places. It is about seeing the right ones, at the right time of day, without stress.",
+          "My training is in airline fares, e-ticketing, reservations and tours, and I am now studying Tourism Management to understand how destinations, communities and travellers fit together. That mix of practical booking skills and a love of the island is what I bring to every itinerary I plan.",
+        ],
+        credentials: [
+          {
+            status: "Completed",
+            current: false,
+            title: "Diploma in Airline Fares, E-Ticketing and Reservations",
+            text: "International Airline Ticketing Academy. Covers airline fares, e-ticketing, GDS, reservations, tours, marketing, cargo and airport operations (Travel & Tourism).",
+          },
+          {
+            status: "In progress",
+            current: true,
+            title: "Diploma in Tourism Management",
+            text: "Currently studying, building on my ticketing background with a wider view of how tourism is planned and managed.",
+          },
+        ],
+        skills: [
+          "Airline fares",
+          "E-ticketing",
+          "GDS",
+          "Reservations",
+          "Tours",
+          "Cargo",
+          "Airport operations",
+        ],
+      },
 
       openFaq: 0,
       faqs: [
@@ -1111,58 +1143,142 @@ export default {
   color: var(--muted);
 }
 
-/* ===== TEAM ===== */
-.ab-team-grid {
+/* ===== ABOUT ME ===== */
+.ab-me-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-.ab-member {
-  padding: 32px 28px;
-  text-align: center;
-  background: #fff;
-  border: 1px solid #e3dccb;
-  border-radius: 20px;
-  box-shadow: var(--shadow-sm);
-}
-.ab-member-photo {
-  display: flex;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 64px;
   align-items: center;
-  justify-content: center;
-  width: 112px;
-  height: 112px;
-  margin: 0 auto 18px;
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-  border: 4px solid var(--sun);
-  border-radius: 50%;
 }
-.ab-member-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.ab-me-photo {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 0 0 18px;
+}
+/* sun-coloured frame offset behind the photo */
+.ab-me-photo::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: -18px;
+  left: 0;
+  right: 18px;
+  background: var(--sun);
+  border-radius: 24px;
+}
+.ab-me-photo img {
+  position: relative;
   display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
 }
-.ab-member-name {
-  margin: 0 0 4px;
+.ab-me-tag {
+  position: absolute;
+  left: 34px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  color: #fff;
+  background: rgba(11, 42, 74, 0.88);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+.ab-me-tag strong {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.ab-me-tag span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sky);
+}
+.ab-me-creds {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 28px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.ab-me-cred {
+  padding: 20px 20px 18px;
+  background: #f2f8ff;
+  border-left: 5px solid var(--blue-bright);
+  border-radius: 0 16px 16px 0;
+  box-shadow: var(--shadow-sm);
+}
+.ab-me-cred.is-current {
+  background: #fff8e8;
+  border-left-color: var(--sun);
+}
+.ab-me-cred-status {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--blue);
+  border-radius: 999px;
+}
+.ab-me-cred.is-current .ab-me-cred-status {
+  color: var(--navy);
+  background: var(--sun);
+}
+.ab-me-cred-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--navy);
 }
-.ab-member-role {
-  margin: 0 0 12px;
-  font-size: 0.95rem;
+.ab-me-cred-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ab-me-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-me-skills li {
+  padding: 5px 14px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--blue);
+  background: #e6f1fd;
+  border-radius: 999px;
 }
-.ab-member-text {
-  margin: 0;
-  line-height: 1.6;
-  color: var(--muted);
+@media (max-width: 1024px) {
+  .ab-me-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .ab-me-photo {
+    max-width: 380px;
+  }
+}
+@media (max-width: 560px) {
+  .ab-me-creds {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===== FAQ ===== */
