@@ -476,16 +476,6 @@ export default {
             text: "Now studying how destinations, communities and travellers fit together.",
           },
         ],
-        skills: [
-          "E-ticketing",
-          "GDS",
-          "Reservations",
-          "Airport operations",
-          "Hotel & Hospitality Management",
-          "Tour plan management",
-          "Travel operations",
-          "Hospitality",
-        ],
       },
 
       openFaq: 0,
