@@ -460,7 +460,9 @@ export default {
         photo: imgMe,
         intro: [
           "I am a Sri Lankan travel professional who loves turning a few ideas and a set of dates into a trip people remember for years. For me, a good journey is not about seeing more places. It is about seeing the right ones, at the right time of day, without stress.",
-          "My training is in airline fares, e-ticketing, reservations and tours, and I am now studying Tourism Management to understand how destinations, communities and travellers fit together. That mix of practical booking skills and a love of the island is what I bring to every itinerary I plan.",
+          "Our team is made up of reliable, experienced local people, and every itinerary we offer has been checked on the road by someone who has been there. I would love to help you plan yours.",
+          "Here you will find honest, useful information to help you enjoy Sri Lanka safely and fully, from tips on where to stay to an overview of the places worth your time, so you can plan your days in advance.",
+          "Choose what interests you and immerse yourself in the magical atmosphere of my multifaceted country!",
         ],
         credentials: [
           {
