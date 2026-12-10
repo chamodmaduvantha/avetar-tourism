@@ -357,7 +357,7 @@ export default {
             icons: [
                 {
                     name: 'instagram',
-                    link: 'https://www.instagram.com/',
+                    link: 'https://www.instagram.com/avatartours_sl/',
                     icon: require('@/assets/social media icon/instagram.png')
                 },
                 {

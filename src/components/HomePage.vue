@@ -67,6 +67,50 @@
       </div>
     </section>
 
+    <!-- Our story (group photos) -->
+    <section id="our-story" class="lk-section lk-story" aria-labelledby="story-heading">
+      <div class="lk-wrap lk-story-grid">
+        <div class="lk-story-text">
+          <p class="lk-eyebrow">Our story</p>
+          <h2 id="story-heading" class="lk-h2">Travel planned around people, not packages</h2>
+          <p class="lk-lead">
+            We do not sell fixed packages. Every itinerary starts with a
+            conversation about how you like to travel: how early you want to
+            start, how far you are happy to drive, and whether you would rather
+            see three places properly or eight of them briefly.
+          </p>
+          <p class="lk-lead">
+            Then comes the part that is hard to advertise: licensed chauffeur
+            guides who know the country, stays chosen for the room rather than
+            the brochure, permits and reservations handled quietly, and one
+            named person in Sri Lanka on the end of a phone for your whole trip.
+          </p>
+
+          <div class="lk-story-facts">
+            <div class="lk-story-fact" v-for="f in storyFacts" :key="f.label">
+              <p class="lk-story-fact-label">{{ f.label }}</p>
+              <p class="lk-story-fact-value">{{ f.value }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lk-story-media">
+          <div class="lk-story-main">
+            <img :src="groupPhotoMain" alt="Travellers with elephants in the Sri Lankan jungle" loading="lazy" />
+          </div>
+          <div class="lk-story-inset">
+            <img :src="groupPhotoInset" alt="Our guide at the top of Sigiriya Rock" loading="lazy" />
+          </div>
+          <a
+            :href="whatsappLink"
+            class="lk-story-wa"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Talk to us on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Stats band -->
     <section class="lk-stats" ref="statsSection" aria-label="Our experience in numbers">
       <div class="lk-wrap lk-stats-grid">
@@ -574,6 +618,8 @@ import imgGalle from "@/assets/carousel/Gallefort.jpg";
 import imgMirissa from "@/assets/carousel/Mirissa.jpg";
 import imgNineArch from "@/assets/carousel/Ninearch.jpg";
 import imgSigiriya from "@/assets/carousel/Seegiriya.png";
+import imgGroupMain from "@/assets/carousel/group.jpeg";
+import imgGroupInset from "@/assets/carousel/Group2.jpeg";
 
 // Hosted images (ImageKit)
 const CDN = "https://ik.imagekit.io/mg2l86pyn";
@@ -660,6 +706,16 @@ export default {
       // -------------------------------------------------------------
 
       ctaBg: imgBeach,
+
+      // "Our story" section (group photo)
+      groupPhotoMain: imgGroupMain,
+      groupPhotoInset: imgGroupInset,
+      storyFacts: [
+        { label: "Founded", value: "2013" },
+        { label: "Based in", value: "Colombo" },
+        { label: "Trips", value: "Private & small group" },
+        { label: "Support", value: "On call during your trip" },
+      ],
 
       // Quick facts for the "About Sri Lanka" section
       aboutFacts: [
@@ -1428,6 +1484,121 @@ export default {
   font-size: 1.05rem;
   line-height: 1.3;
   color: var(--navy);
+}
+
+/* ===== OUR STORY (group photos) ===== */
+.lk-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+.lk-story-text .lk-lead:last-of-type {
+  margin-bottom: 0;
+}
+.lk-story-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 28px;
+  margin-top: 32px;
+}
+.lk-story-fact {
+  padding: 16px 0;
+  border-top: 1px solid #e3dccb;
+}
+.lk-story-fact-label {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lk-story-fact-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--navy);
+}
+.lk-story-media {
+  position: relative;
+  padding-bottom: 56px;
+}
+.lk-story-main {
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+.lk-story-main img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.lk-story-inset {
+  position: absolute;
+  left: -28px;
+  bottom: 0;
+  width: 34%;
+  overflow: hidden;
+  background: #fff;
+  border: 6px solid #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+}
+.lk-story-inset img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.lk-story-wa {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  padding: 12px 22px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #fff;
+  background: #25a244;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(37, 162, 68, 0.4);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.lk-story-wa:hover {
+  transform: translateY(-2px);
+  background: #1e8a39;
+}
+.lk-story-wa:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+@media (max-width: 1024px) {
+  .lk-story-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 560px) {
+  .lk-story-inset {
+    left: 0;
+    width: 40%;
+  }
+  .lk-story-facts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-story-wa {
+    transition: none;
+  }
+  .lk-story-wa:hover {
+    transform: none;
+  }
 }
 
 /* ===== STATS ===== */
