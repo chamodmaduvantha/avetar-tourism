@@ -711,8 +711,8 @@ export default {
       groupPhotoMain: imgGroupMain,
       groupPhotoInset: imgGroupInset,
       storyFacts: [
-        { label: "Founded", value: "2013" },
-        { label: "Based in", value: "Colombo" },
+        { label: "Founded", value: "2016" },
+        { label: "Based in", value: "Galle" },
         { label: "Trips", value: "Private & small group" },
         { label: "Support", value: "On call during your trip" },
       ],
