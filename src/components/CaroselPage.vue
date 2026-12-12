@@ -45,6 +45,9 @@
       </article>
     </div>
 
+    <!-- Snow overlay (decorative, ignores pointer events) -->
+    <canvas ref="snowCanvas" class="snow" aria-hidden="true"></canvas>
+
     <!-- Arrows -->
     <button class="arrow arrow-prev" @click="prev" aria-label="Previous destination">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -101,6 +104,7 @@ export default {
       INTERVAL: 8000,
       cycle: 0, // restarts the progress bar whenever autoplay restarts
       touchStartX: 0,
+      SNOW_ENABLED: true, // set to false to switch the snow off
       items: [
         {
           src: require('@/assets/carousel/Seegiriya.png'),
@@ -189,6 +193,15 @@ export default {
       ]
     };
   },
+  created() {
+    // Snow state is kept off the reactive data on purpose (it updates ~60x per second)
+    this.snowFlakes = [];
+    this.snowRaf = null;
+    this.snowCtx = null;
+    this.snowW = 0;
+    this.snowH = 0;
+    this.snowObserver = null;
+  },
   methods: {
     goTo(index) {
       this.currentSlide = ((index % this.items.length) + this.items.length) % this.items.length;
@@ -227,6 +240,112 @@ export default {
     handleTouchEnd(e) {
       const diff = this.touchStartX - e.changedTouches[0].clientX;
       if (Math.abs(diff) > 50) diff > 0 ? this.next() : this.prev();
+    },
+
+    /* ===== SNOW ===== */
+    initSnow() {
+      if (!this.SNOW_ENABLED) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+
+      const canvas = this.$refs.snowCanvas;
+      if (!canvas) return;
+      this.snowCtx = canvas.getContext('2d');
+
+      this.resizeSnow();
+      if (typeof ResizeObserver !== 'undefined') {
+        this.snowObserver = new ResizeObserver(() => this.resizeSnow());
+        this.snowObserver.observe(this.$el);
+      } else {
+        window.addEventListener('resize', this.resizeSnow);
+      }
+      document.addEventListener('visibilitychange', this.handleSnowVisibility);
+      this.startSnow();
+    },
+    resizeSnow() {
+      const canvas = this.$refs.snowCanvas;
+      if (!canvas) return;
+      const w = this.$el.clientWidth;
+      const h = this.$el.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      this.snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      this.snowW = w;
+      this.snowH = h;
+
+      // fewer flakes on small screens
+      const count = Math.max(40, Math.min(140, Math.round(w / 11)));
+      const flakes = [];
+      for (let i = 0; i < count; i++) flakes.push(this.makeFlake(true));
+      this.snowFlakes = flakes;
+    },
+    makeFlake(randomY) {
+      const depth = Math.random(); // 0 = far, 1 = near
+      return {
+        x: Math.random() * this.snowW,
+        y: randomY ? Math.random() * this.snowH : -10,
+        r: 0.8 + depth * 2.6,
+        speed: 0.35 + depth * 1.1,
+        alpha: 0.35 + depth * 0.55,
+        sway: 0.4 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: 0.006 + Math.random() * 0.012
+      };
+    },
+    drawSnow() {
+      const ctx = this.snowCtx;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, this.snowW, this.snowH);
+
+      for (let i = 0; i < this.snowFlakes.length; i++) {
+        const f = this.snowFlakes[i];
+        f.phase += f.phaseSpeed;
+        f.y += f.speed;
+        f.x += Math.sin(f.phase) * f.sway * 0.5;
+
+        if (f.y > this.snowH + 10) {
+          this.snowFlakes[i] = this.makeFlake(false);
+          continue;
+        }
+        if (f.x > this.snowW + 10) f.x = -10;
+        else if (f.x < -10) f.x = this.snowW + 10;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+      }
+      this.snowRaf = requestAnimationFrame(this.drawSnow);
+    },
+    startSnow() {
+      if (this.snowRaf || !this.snowCtx) return;
+      this.snowRaf = requestAnimationFrame(this.drawSnow);
+    },
+    stopSnow() {
+      if (this.snowRaf) {
+        cancelAnimationFrame(this.snowRaf);
+        this.snowRaf = null;
+      }
+    },
+    handleSnowVisibility() {
+      if (document.hidden) this.stopSnow();
+      else this.startSnow();
+    },
+    destroySnow() {
+      this.stopSnow();
+      if (this.snowObserver) {
+        this.snowObserver.disconnect();
+        this.snowObserver = null;
+      }
+      window.removeEventListener('resize', this.resizeSnow);
+      document.removeEventListener('visibilitychange', this.handleSnowVisibility);
+      this.snowFlakes = [];
+      this.snowCtx = null;
     }
   },
   mounted() {
@@ -234,12 +353,14 @@ export default {
     window.addEventListener('keydown', this.handleKeydown);
     this.$el.addEventListener('touchstart', this.handleTouchStart, { passive: true });
     this.$el.addEventListener('touchend', this.handleTouchEnd);
+    this.initSnow();
   },
   beforeUnmount() {
     this.stopAutoPlay();
     window.removeEventListener('keydown', this.handleKeydown);
     this.$el.removeEventListener('touchstart', this.handleTouchStart);
     this.$el.removeEventListener('touchend', this.handleTouchEnd);
+    this.destroySnow();
   }
 };
 </script>
@@ -309,6 +430,14 @@ export default {
   background:
     linear-gradient(to top, rgba(10, 28, 34, 0.92) 0%, rgba(10, 28, 34, 0) 38%),
     linear-gradient(to right, rgba(10, 28, 34, 0.78) 0%, rgba(10, 28, 34, 0.25) 55%, rgba(10, 28, 34, 0) 80%);
+}
+
+/* ===== SNOW ===== */
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: 10;            /* above slides, below arrows/strip (z-index 20) */
+  pointer-events: none;   /* never blocks clicks, hover or touch */
 }
 
 /* ===== COPY ===== */
@@ -579,5 +708,6 @@ export default {
   .slide.active .photo,
   .slide.active .copy > * { animation: none; }
   .bar-fill { animation-duration: 0.01ms !important; transform: scaleX(1); }
+  .snow { display: none; }
 }
 </style>
