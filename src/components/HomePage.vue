@@ -1539,7 +1539,7 @@ export default {
 .lk-story-inset {
   position: absolute;
   left: -28px;
-  bottom: 0;
+  bottom: -40px;
   width: 34%;
   overflow: hidden;
   background: #fff;

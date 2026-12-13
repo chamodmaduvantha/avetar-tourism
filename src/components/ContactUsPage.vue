@@ -282,7 +282,7 @@ export default {
       whatsappNumber: "94776809002",
       email: "lankaroundtrip@gmail.com",
       address: "No 350/2, Ambalama Mountain, Kapuhempala, Galle, Sri Lanka",
-      openHours: "Mon – Sat, 8:30 am – 6:00 pm",
+      openHours: "Monday – Sunday, 8:30 am – 9:00 pm",
       topbarNote: "Local guides · Free trip planning",
       // Social links: replace with your real pages
       socials: [
