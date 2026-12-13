@@ -26,7 +26,7 @@ const TrincomaleePage   = () => import(/* webpackChunkName: "destinations" */ '.
 const ArugamBayPage     = () => import(/* webpackChunkName: "destinations" */ '../components/destinations/ArugamBayPage.vue')
 
 // ─────────────────────────────────────────────────────────────────────────
-const BASE_URL = ''
+const BASE_URL = 'https://lankaroundtrip.com'
 
 const routes = [
 
@@ -34,8 +34,8 @@ const routes = [
   {
     path: '/', name: 'HomePage', component: HomePage,
     meta: {
-      title: 'Home | Avatar Tours',
-      description: 'Plan your Sri Lanka trip with Ceylon Escapes. Local guides, comfortable stays and routes that avoid the crowds, from ancient cities to hill country and the south coast.',
+      title: 'Sri Lanka Round Trip Tours | Private Island Tours | Avatar Tours',
+      description: 'Plan a Sri Lanka round trip with local guides and comfortable stays. Private round-trip tours covering Sigiriya, Kandy, Ella, Yala and the south coast, tailored to you.',
       canonical: `${BASE_URL}/`
     }
   },
@@ -60,7 +60,7 @@ const routes = [
     path: '/gallery', name: 'GalleryPage', component: GalleryPage,
     meta: {
       title: 'Gallery | Avatar Tours',
-      description: 'Browse photos and highlights from CCBE events, student activities, award ceremonies, and community programmes across all our branches.',
+      description: 'Browse photos from our Sri Lanka trips: Sigiriya, Ella, Kandy, Galle, Yala, Mirissa and more, captured by the travellers who joined us.',
       canonical: `${BASE_URL}/gallery`
     }
   },
@@ -68,7 +68,7 @@ const routes = [
     path: '/privacy-policy', name: 'PrivacyPolicy', component: PrivacyPolicy,
     meta: {
       title: 'Privacy Policy | Avatar Tours',
-      description: '',
+      description: 'How we collect, use and protect your personal information when you plan a Sri Lanka trip with us.',
       canonical: `${BASE_URL}/privacy-policy`
     }
   },
@@ -87,8 +87,8 @@ const routes = [
   {
     path: '/tours', name: 'ToursPage', component: ToursPage,
     meta: {
-      title: 'Tours | Avatar Tours',
-      description: 'Browse our Sri Lanka tour routes, from short coastal escapes to two-week island circuits. Every trip is private, flexible and planned around you.',
+      title: 'Sri Lanka Round Trip Tour Packages | Avatar Tours',
+      description: 'Browse Sri Lanka round trip tours, from 5-day escapes to two-week island circuits. Private, flexible itineraries with local guides, planned around you.',
       canonical: `${BASE_URL}/tours`
     }
   },
